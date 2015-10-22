@@ -5,3 +5,4 @@ It functions pretty much the same way like [CacheJdbcBlobStore](https://apacheig
 1. Utilizes [Apache Cassandra](http://cassandra.apache.org/), which is a very high performance and scalable key-value storage.
 2. Combines functionality of BLOB and POJO storage, allowing to specify how you prefer to persist (as a BLOB or as a POJO) key-value pairs from Ignite cache.
 3. Supports [Standard Java](https://docs.oracle.com/javase/tutorial/jndi/objects/serial.html) and [Kryo](https://github.com/EsotericSoftware/kryo) serialization for key-values which should be stored as BLOB in Cassandra
+4. Supports Cassandra [secondary indexes](http://docs.datastax.com/en/cql/3.0/cql/cql_reference/create_index_r.html) (including custom indexes) through persistence configuration for particular Ignite cache. 
