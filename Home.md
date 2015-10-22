@@ -3,6 +3,7 @@ Ignite Cassandra module implements [persistent store](https://apacheignite.readm
 It functions pretty much the same way like [CacheJdbcBlobStore](https://apacheignite.readme.io/docs/persistent-store#cachejdbcblobstore) and [CacheJdbcPojoStore](https://apacheignite.readme.io/docs/persistent-store#cachejdbcpojostore), but provides such additional benefits:
 
 1. Utilizes [Apache Cassandra](http://cassandra.apache.org/), which is a very high performance and scalable key-value storage.
-2. Combines functionality of BLOB and POJO storage, allowing to specify how you prefer to persist (as a BLOB or as a POJO) key-value pairs from Ignite cache.
-3. Supports [Standard Java](https://docs.oracle.com/javase/tutorial/jndi/objects/serial.html) and [Kryo](https://github.com/EsotericSoftware/kryo) serialization for key-values which should be stored as BLOB in Cassandra
-4. Supports Cassandra [secondary indexes](http://docs.datastax.com/en/cql/3.0/cql/cql_reference/create_index_r.html) (including custom indexes) through persistence configuration for particular Ignite cache. 
+2. Combines functionality of BLOB and POJO storage, allowing to specify how you prefer to persist (as a BLOB or as a POJO) key-value pairs from your Ignite cache.
+3. Supports [Standard Java](https://docs.oracle.com/javase/tutorial/jndi/objects/serial.html) and [Kryo](https://github.com/EsotericSoftware/kryo) serialization for key-values which should be stored as a BLOB in Cassandra
+4. Supports Cassandra [secondary indexes](http://docs.datastax.com/en/cql/3.0/cql/cql_reference/create_index_r.html) (including custom indexes) through persistence configuration settings for particular Ignite cache or by 
+5. dewde
