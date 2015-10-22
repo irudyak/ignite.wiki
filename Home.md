@@ -3,8 +3,8 @@ Ignite Cassandra module implements [persistent store](https://apacheignite.readm
 It functions pretty much the same way like [CacheJdbcBlobStore](https://apacheignite.readme.io/docs/persistent-store#cachejdbcblobstore) and [CacheJdbcPojoStore](https://apacheignite.readme.io/docs/persistent-store#cachejdbcpojostore), but provides such additional benefits:
 
 1. Utilizes [Apache Cassandra](http://cassandra.apache.org/), which is a very high performance and scalable key-value storage.
-2. Automatically creates all necessary tables (and keyspaces) in Cassandra if they are absent. 
-3. You can optionally specify the settings (replication factor, replication strategy, bloom filter and etc.) for Cassandra tables which should be created.
+2. Automatically creates all necessary tables (and keyspaces) in Cassandra if they are absent. Also automatically detects all the necessary fields for Ignite key-values which should be stored as POJO and creates appropriate table structure for you. Thus you don't need to care about Cassandra table creation syntax and Java to Cassandra type mappings routine.
+3. You can optionally specify the settings (replication factor, replication strategy, bloom filter and etc.) for Cassandra tables and keyspaces which should be created.
 4. Combines functionality of BLOB and POJO storage, allowing to specify how you prefer to store (as a BLOB or as a POJO) key-value pairs from your Ignite cache.
 5. Supports [Standard Java](https://docs.oracle.com/javase/tutorial/jndi/objects/serial.html) and [Kryo](https://github.com/EsotericSoftware/kryo) serialization for key-values which should be stored as a BLOB in Cassandra
 6. Supports Cassandra [secondary indexes](http://docs.datastax.com/en/cql/3.0/cql/cql_reference/create_index_r.html) (including custom indexes) through persistence configuration settings for particular Ignite cache or such settings could be detected automatically if you configured [SQL Indexes by Annotations](https://apacheignite.readme.io/docs/sql-queries#configuring-sql-indexes-by-annotations) using `@QuerySqlField` annotation
