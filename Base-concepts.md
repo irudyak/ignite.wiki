@@ -81,7 +81,9 @@ Here is the generic example of a XML configuration document which specifies how 
 ```xml
 <!--
 Root container for persistence settings specification.
+
 Note: required element
+
 Attributes:
   1) keyspace [required] - specifies keyspace for Cassandra tables which should be used to store key/value pairs
   2) table    [required] - specifies Cassandra tables which should be used to store key/value pairs
@@ -174,7 +176,7 @@ Attributes:
                1) name   [required] - POJO field name
                2) column [optional] - Cassandra table column name. If not specified lowercase
                   POJO field name will be used.
-               3) sort   [optional] - specifies sort order (**asc** or **desc**)
+               3) sort   [optional] - specifies sort order (asc or desc)
             -->
             <field name="personNumber" column="number" sort="desc"/>
             ...
