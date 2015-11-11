@@ -41,8 +41,8 @@ In the below section these two beans and their configuration settings will be de
 
 This bean stores all the details required for Cassandra database connection and CRUD operations. In the table below you can find all the bean properties:
 
-| Tables        | Are           | Cool  |
-| ------------- |:-------------:| -----:|
+| Property        | Description           | Default value  |
+| ------------- |-------------| -----|
 | col 3 is      | right-aligned | $1600 |
 | col 2 is      | centered      |   $12 |
 | zebra stripes | are neat      |    $1 |
