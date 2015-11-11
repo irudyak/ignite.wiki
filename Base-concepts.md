@@ -39,3 +39,8 @@ In the below section these two beans and their configuration settings will be de
 
 ##DataSourceBean
 
+This bean stores all the details required for Cassandra database connection and CRUD operations. In the table below you can find all the bean properties:
+
+| Property | Description | Default value |
+| user | | |
+| password | | |
