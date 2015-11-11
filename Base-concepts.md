@@ -32,6 +32,6 @@ This could be done using Spring context configuration like this:
 ```
 
 There are two main properties which should be specified for `CassandraCacheStoreFactory`:
-- *dataSourceBean*
-- persistenceSettingsBean
+- **dataSourceBean** - responsible for all the aspects of Cassandra database connection (credentials, contact points, read/write consistency level, load balancing policy and etc...)
+- **persistenceSettingsBean**
 
