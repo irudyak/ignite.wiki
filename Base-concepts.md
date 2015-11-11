@@ -41,8 +41,8 @@ In the below section these two beans and their configuration settings will be de
 
 This bean stores all the details required for Cassandra database connection and CRUD operations. In the table below you can find all the bean properties:
 
-| Property        | Description           | Default value  |
+| Property      | Default value           | Description |
 | ------------- |-------------| -----|
-| col 3 is      | right-aligned | $1600 |
-| col 2 is      | centered      |   $12 |
-| zebra stripes | are neat      |    $1 |
+| user      |  | User name used to connect to Cassandra |
+| password  |  |   User password used to connect to Cassandra |
+| port |  | Port to use to connect to Cassandra if it's not provided in connection point specification |
