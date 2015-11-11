@@ -47,13 +47,27 @@ This bean stores all the details required for Cassandra database connection and 
 | :-------------| :----------------| :-----|
 | user      |  | <sup>User name used to connect to Cassandra |
 | password  |  |   <sup>User password used to connect to Cassandra |
+| credentials |  | <sup>Credentials bean providing **username** and **password** |
+| authProvider |  | <sup>Use the specified AuthProvider when connecting to Cassandra. Use this method when a custom authentication scheme is in place. |
 | port |  | <sup>Port to use to connect to Cassandra (if it's not provided in connection point specification) |
 | contactPoints |  | <sup>Array of contact points (**hostaname:[port]**) to use for Cassandra connection |
 | maxSchemaAgreementWaitSeconds | 10 sec | <sup>Maximum time to wait for schema agreement before returning from a DDL query |
 | protocolVersion | 3 | <sup>Specifies what version of Cassandra driver protocol should be used (could be helpful for backward compatibility with old versions of Cassandra) |
 | compression |  | <sup>Compression to use for the transport. Supported compressions: **snappy**, **lz4** |
 | useSSL | false | <sup>Enables the use of SSL |
-| sslOptions | false | <sup>Enable the use of SSL using the provided options |
-
+| sslOptions | false | <sup>Enables the use of SSL using the provided options |
+| collectMetrix | false | <sup>Enables metrics collection |
+| jmxReporting | false | <sup>Enables JMX reporting of the metrics |
+| fetchSize |  | <sup>Specifies query fetch size. Fetch size controls how much resulting rows will be retrieved simultaneously. |
+| readConsistency |  | <sup>Specifies consistency level for READ queries |
+| writeConsistency |  | <sup>Specifies consistency level for WRITE/DELETE/UPDATE queries |
+| loadBalancingPolicy | TokenAwarePolicy | <sup>Specifies load balancing policy to use |
+| reconnectionPolicy | ExponentialReconnectionPolicy | <sup>Specifies reconnection policy to use |
+| retryPolicy | DefaultRetryPolicy | <sup>Specifies retry policy to use |
+| addressTranslater | IdentityTranslater | <sup>Specifies address translater to use |
+| speculativeExecutionPolicy | NoSpeculativeExecutionPolicy | <sup>Specifies speculative execution policy to use |
+| poolingOptions |  | <sup>Specifies connection pooling options |
+| socketOptions |  | <sup>Specifies low-level socket options for the connections kept to the Cassandra hosts |
+| nettyOptions |  | <sup>Hooks that allow clients to customize Cassandra driver's underlying Netty layer |
 
 **TBD**
