@@ -2,7 +2,7 @@ To setup Cassandra as a persistent store you should set `CacheStoreFactory` to f
 
 IgniteConfiguration cfg = new IgniteConfiguration();
 
-CacheConfiguration<Long, Person> cacheCfg = new CacheConfiguration<>();
+> CacheConfiguration<Long, Person> cacheCfg = new CacheConfiguration<>();
 
 CacheStore<Long, Person> store;
 
