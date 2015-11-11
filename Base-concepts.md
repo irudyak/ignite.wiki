@@ -32,4 +32,6 @@ This could be done using Spring context configuration like this:
 ```
 
 There are two main properties which should be specified for `CassandraCacheStoreFactory`:
+- dataSourceBean
+- persistenceSettingsBean
 
