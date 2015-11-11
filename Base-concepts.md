@@ -70,4 +70,5 @@ This bean stores all the details required for Cassandra database connection and 
 | socketOptions |  | <sup>Specifies low-level socket options for the connections kept to the Cassandra hosts |
 | nettyOptions |  | <sup>Hooks that allow clients to customize Cassandra driver's underlying Netty layer |
 
-**TBD**
+##PersistenceSettingsBean
+This bean stores all the details of how objects (keys and values) should be persisted into Cassandra database.
