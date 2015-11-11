@@ -49,6 +49,6 @@ This bean stores all the details required for Cassandra database connection and 
 | password  |  |   User password used to connect to Cassandra |
 | port |  | Port to use to connect to Cassandra (if it's not provided in connection point specification) |
 | contactPoints |  | Array of contact points (`hostaname:[port]`) to use for Cassandra connection |
-| maxSchemaAgreementWaitSeconds | 10 sec | Maximum time to wait for schema agreement before returning from a DDL query |
+| maxSchemaAgreementWaitSeconds | 10 sec | <sup>Maximum time to wait for schema agreement before returning from a DDL query</sup> |
 
 **TBD**
