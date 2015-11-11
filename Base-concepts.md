@@ -1,1 +1,1 @@
-TBD
+To setup Cassandra as a persistent store you should set `CacheStoreFactory` to for your Ignite cache to `org.apache.ignite.cache.store.cassandra.CassandraCacheStoreFactory`. 
