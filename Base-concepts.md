@@ -90,6 +90,7 @@ Attributes:
 <persistence keyspace="my_keyspace" table="my_table" ttl="86400">
     <!--
     Specifies Cassandra keyspace options which should be used to create provided keyspace if it doesn't exist.
+
     Note: optional element
     -->
     <keyspaceOptions>
@@ -99,6 +100,7 @@ Attributes:
 
     <!--
     Specifies Cassandra table options which should be used to create provided table if it doesn't exist.
+
     Note: optional element
     -->
     <tableOptions>
@@ -108,7 +110,9 @@ Attributes:
 
     <!--
     Specifies persistent settings for Ignite cache keys.
+
     Note: required element
+
     Attributes:
       1) class      [required] - java class name for Ignite cache key
       2) strategy   [required] - one of three possible persistent strategies:
@@ -124,16 +128,43 @@ Attributes:
         POJO strategies. Available implementations:
             a) org.apache.ignite.cache.store.cassandra.utils.serializer.JavaSerializer - uses standard Java
                 serialization framework
-            b) org.apache.ignite.cache.store.cassandra.utils.serializer.KryoSerializer - uses Kryo 
+            b) org.apache.ignite.cache.store.cassandra.utils.serializer.KryoSerializer - uses Kryo
                 serialization framework
       2) column     [optional] - specifies column name for PRIMITIVE and BLOB strategies where to store key value.
         Shouldn't be used for POJO strategy.
     -->
     <keyPersistence class="org.mycompany.MyKeyClass" strategy="..." serializer="..." column="...">
+        <!--
+        Specifies partition key fields if POJO strategy used.
+
+        Note: optional element, only required for POJO strategy in case you want to manually specify
+            POJO fields to Cassandra columns mapping, instead of relying on dynamic discovering of
+            POJO fields and mapping them to the same columns of Cassandra table.
+        -->
         <partitionKey>
+            <!--
+             Specifies mapping from POJO field to Cassandra table column.
+
+             Note: required element
+
+             Attributes:
+               1) name   [required] - POJO field name
+               2) column [optional] - Cassandra table column name. If not specified lowercase
+                  POJO field name will be used.
+            -->
             <field name="companyCode" column="company" />
+            ....
+            ....
             <field name="departmentCode" column="department" />
         </partitionKey>
+
+        <!--
+        Specifies cluster key fields if POJO strategy used.
+
+        Note: optional element, only required for POJO strategy in case you want to manually specify
+            POJO fields to Cassandra columns mapping, instead of relying on dynamic discovering of
+            POJO fields and mapping them to the same columns of Cassandra table.
+        -->
         <clusterKey>
             <field name="personNumber" column="number" sort="desc"/>
         </clusterKey>
@@ -156,5 +187,4 @@ Attributes:
         <field name="phones" />
     </valuePersistence>
 </persistence>
-
 ```
