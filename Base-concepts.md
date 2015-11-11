@@ -30,3 +30,6 @@ This could be done using Spring context configuration like this:
 </bean>
 
 ```
+
+There are two main properties which should be specified for `CassandraCacheStoreFactory`:
+
