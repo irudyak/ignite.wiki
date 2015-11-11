@@ -71,4 +71,4 @@ This bean stores all the details required for Cassandra database connection and 
 | nettyOptions |  | <sup>Hooks that allow clients to customize Cassandra driver's underlying Netty layer |
 
 ##PersistenceSettingsBean
-This bean stores all the details of how objects (keys and values) should be persisted into Cassandra database.
+This bean stores all the details(keyspace, table, partition options, POJO fields mapping and etc...) of how objects (keys and values) should be persisted into Cassandra database.
