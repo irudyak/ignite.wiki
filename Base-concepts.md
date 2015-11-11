@@ -79,9 +79,42 @@ Constructor of `org.apache.ignite.cache.store.cassandra.utils.persistence.KeyVal
 Here is the generic example of a XML configuration document which specifies how Ignite cache keys and values should be serialized/deserialized to/from Cassandra:
 
 ```xml
-<persistence keyspace="test1" table="blob_test1">
-    <keyPersistence class="java.lang.Integer" strategy="PRIMITIVE" />
-    <valuePersistence strategy="BLOB"/>
+<!--
+Root container for persistence settings specification.
+Attributes:
+  1) keyspace - specifies keyspace for Cassandra tables which should be used to store key/value pairs
+  2) table - specifies Cassandra tables which should be used to store key/value pairs
+  3) ttl - specifies data expiration period (in seconds)
+-->
+<persistence keyspace="test1" table="pojo_test3" ttl="86400">
+    <keyspaceOptions>
+        REPLICATION = {'class' : 'SimpleStrategy', 'replication_factor' : 3}
+        AND DURABLE_WRITES = true
+    </keyspaceOptions>
+    <tableOptions>
+        comment = 'A most excellent and useful table'
+        AND read_repair_chance = 0.2
+    </tableOptions>
+    <keyPersistence class="org.apache.ignite.tests.pojos.PersonId" strategy="POJO">
+        <partitionKey>
+            <field name="companyCode" column="company" />
+            <field name="departmentCode" column="department" />
+        </partitionKey>
+        <clusterKey>
+            <field name="personNumber" column="number" sort="desc"/>
+        </clusterKey>
+    </keyPersistence>
+    <valuePersistence class="org.apache.ignite.tests.pojos.Person"
+                      strategy="POJO"
+                      serializer="org.apache.ignite.cache.store.cassandra.utils.serializer.KryoSerializer">
+        <field name="firstName" column="first_name" />
+        <field name="lastName" column="last_name" />
+        <field name="age" />
+        <field name="married" index="true"/>
+        <field name="height" />
+        <field name="weight" />
+        <field name="birthDate" column="birth_date" />
+        <field name="phones" />
+    </valuePersistence>
 </persistence>
-
 ```
