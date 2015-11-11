@@ -1,9 +1,29 @@
 To setup Cassandra as a persistent store you should set `CacheStoreFactory` to for your Ignite cache to `org.apache.ignite.cache.store.cassandra.CassandraCacheStoreFactory`. 
 
-This could either be done in java code or just using Spring context configuration:
+This could either be done in java code:
+
+```java
+IgniteConfiguration cfg = new IgniteConfiguration();
+
+CacheConfiguration<Long, Person> cacheCfg = new CacheConfiguration<>();
+
+CacheStore<Long, Person> store;
+
+store = new MyPersonStore();
+
+cacheCfg.setCacheStoreFactory(new FactoryBuilder.SingletonFactory<>(store));
+cacheCfg.setReadThrough(true);
+cacheCfg.setWriteThrough(true);
+
+cfg.setCacheConfiguration(cacheCfg);
+
+// Start Ignite node.
+Ignition.start(cfg);
+```
+
+or just using Spring context configuration:
 
 ```xml
-<!-- Ignite configuration -->
 <bean id="ignite.cfg" class="org.apache.ignite.configuration.IgniteConfiguration">
     <property name="cacheConfiguration">
         <list>
