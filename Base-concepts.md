@@ -48,7 +48,12 @@ This bean stores all the details required for Cassandra database connection and 
 | user      |  | <sup>User name used to connect to Cassandra |
 | password  |  |   <sup>User password used to connect to Cassandra |
 | port |  | <sup>Port to use to connect to Cassandra (if it's not provided in connection point specification) |
-| contactPoints |  | <sup>Array of contact points (`hostaname:[port]`) to use for Cassandra connection |
+| contactPoints |  | <sup>Array of contact points (**hostaname:[port]**) to use for Cassandra connection |
 | maxSchemaAgreementWaitSeconds | 10 sec | <sup>Maximum time to wait for schema agreement before returning from a DDL query |
+| protocolVersion | 3 | <sup>Specifies what version of Cassandra driver protocol should be used (could be helpful for backward compatibility with old versions of Cassandra) |
+| compression |  | <sup>Compression to use for the transport. Supported compressions: **snappy**, **lz4** |
+| useSSL | false | <sup>Enables the use of SSL |
+| sslOptions | false | <sup>Enable the use of SSL using the provided options |
+
 
 **TBD**
