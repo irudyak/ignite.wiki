@@ -231,15 +231,11 @@ Attributes:
 </persistence>
 ```
 
-```html
+The table below provides all the details about persistence descriptor configuration and its elements:
+
 <table>
-  <th>
-    <td>AAA</td>
-    <td>BBB</td>
-  </th>
   <tr>
-    <td>AAA</td>
-    <td>BBB</td>
+    <td><b>Element</b></td>
+    <td>Description</b></td>
   </tr>
 </table>
-```
