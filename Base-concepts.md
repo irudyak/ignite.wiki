@@ -81,21 +81,55 @@ Here is the generic example of a XML configuration document which specifies how 
 ```xml
 <!--
 Root container for persistence settings specification.
+Note: required element
 Attributes:
-  1) keyspace - specifies keyspace for Cassandra tables which should be used to store key/value pairs
-  2) table - specifies Cassandra tables which should be used to store key/value pairs
-  3) ttl - specifies data expiration period (in seconds)
+  1) keyspace [required] - specifies keyspace for Cassandra tables which should be used to store key/value pairs
+  2) table    [required] - specifies Cassandra tables which should be used to store key/value pairs
+  3) ttl      [optional] - specifies expiration period for the table rows (in seconds)
 -->
-<persistence keyspace="test1" table="pojo_test3" ttl="86400">
+<persistence keyspace="my_keyspace" table="my_table" ttl="86400">
+    <!--
+    Specifies Cassandra keyspace options which should be used to create provided keyspace if it doesn't exist.
+    Note: optional element
+    -->
     <keyspaceOptions>
         REPLICATION = {'class' : 'SimpleStrategy', 'replication_factor' : 3}
         AND DURABLE_WRITES = true
     </keyspaceOptions>
+
+    <!--
+    Specifies Cassandra table options which should be used to create provided table if it doesn't exist.
+    Note: optional element
+    -->
     <tableOptions>
         comment = 'A most excellent and useful table'
         AND read_repair_chance = 0.2
     </tableOptions>
-    <keyPersistence class="org.apache.ignite.tests.pojos.PersonId" strategy="POJO">
+
+    <!--
+    Specifies persistent settings for Ignite cache keys.
+    Note: required element
+    Attributes:
+      1) class      [required] - java class name for Ignite cache key
+      2) strategy   [required] - one of three possible persistent strategies:
+            a) PRIMITIVE - stores key value as is, by mapping it to Cassandra table column with corresponding type.
+                Should be used only for simple java types (int, long, String, double, Date) which could be mapped
+                to corresponding Cassadra types.
+            b) BLOB - stores key value as BLOB, by mapping it to Cassandra table column with blob type.
+                Could be used for any java object. Conversion of java object to BLOB is handled by "serializer"
+                which could be specified in serializer attribute (see below).
+            c) POJO - stores each field of an object as a column having corresponding type in Cassandra table.
+                Provides ability to utilize Cassandra secondary indexes for object fields.
+      1) serializer [optional] - specifies serializer class for BLOB strategy. Shouldn't be used for PRIMITIVE and
+        POJO strategies. Available implementations:
+            a) org.apache.ignite.cache.store.cassandra.utils.serializer.JavaSerializer - uses standard Java
+                serialization framework
+            b) org.apache.ignite.cache.store.cassandra.utils.serializer.KryoSerializer - uses Kryo 
+                serialization framework
+      2) column     [optional] - specifies column name for PRIMITIVE and BLOB strategies where to store key value.
+        Shouldn't be used for POJO strategy.
+    -->
+    <keyPersistence class="org.mycompany.MyKeyClass" strategy="..." serializer="..." column="...">
         <partitionKey>
             <field name="companyCode" column="company" />
             <field name="departmentCode" column="department" />
@@ -104,6 +138,11 @@ Attributes:
             <field name="personNumber" column="number" sort="desc"/>
         </clusterKey>
     </keyPersistence>
+
+    <!--
+    Specifies persistent settings for Ignite cache values.
+    Note: required element
+    -->
     <valuePersistence class="org.apache.ignite.tests.pojos.Person"
                       strategy="POJO"
                       serializer="org.apache.ignite.cache.store.cassandra.utils.serializer.KryoSerializer">
@@ -117,4 +156,5 @@ Attributes:
         <field name="phones" />
     </valuePersistence>
 </persistence>
+
 ```
