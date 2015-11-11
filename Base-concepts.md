@@ -1,4 +1,4 @@
-To setup Cassandra as a persistent store you should set `CacheStoreFactory` to for your Ignite cache to `org.apache.ignite.cache.store.cassandra.CassandraCacheStoreFactory`. 
+To setup Cassandra as a persistent store you should set `CacheStoreFactory` for your Ignite cache to `org.apache.ignite.cache.store.cassandra.CassandraCacheStoreFactory`. 
 
 This could be done using Spring context configuration like this:
 
@@ -124,14 +124,14 @@ Attributes:
                 which could be specified in serializer attribute (see below).
             c) POJO - stores each field of an object as a column having corresponding type in Cassandra table.
                 Provides ability to utilize Cassandra secondary indexes for object fields.
-      1) serializer [optional] - specifies serializer class for BLOB strategy. Shouldn't be used for PRIMITIVE and
+      3) serializer [optional] - specifies serializer class for BLOB strategy. Shouldn't be used for PRIMITIVE and
         POJO strategies. Available implementations:
             a) org.apache.ignite.cache.store.cassandra.utils.serializer.JavaSerializer - uses standard Java
                 serialization framework
             b) org.apache.ignite.cache.store.cassandra.utils.serializer.KryoSerializer - uses Kryo
                 serialization framework
-      2) column     [optional] - specifies column name for PRIMITIVE and BLOB strategies where to store key value.
-        Shouldn't be used for POJO strategy.
+      4) column     [optional] - specifies column name for PRIMITIVE and BLOB strategies where to store key value.
+        If not specified column having 'key' name will be used. Shouldn't be used for POJO strategy.
     -->
     <keyPersistence class="org.mycompany.MyKeyClass" strategy="..." serializer="..." column="...">
         <!--
@@ -153,9 +153,8 @@ Attributes:
                   POJO field name will be used.
             -->
             <field name="companyCode" column="company" />
-            ....
-            ....
-            <field name="departmentCode" column="department" />
+            ...
+            ...
         </partitionKey>
 
         <!--
@@ -166,25 +165,66 @@ Attributes:
             POJO fields and mapping them to the same columns of Cassandra table.
         -->
         <clusterKey>
+            <!--
+             Specifies mapping from POJO field to Cassandra table column.
+
+             Note: required element
+
+             Attributes:
+               1) name   [required] - POJO field name
+               2) column [optional] - Cassandra table column name. If not specified lowercase
+                  POJO field name will be used.
+               3) sort   [optional] - specifies sort order (**asc** or **desc**)
+            -->
             <field name="personNumber" column="number" sort="desc"/>
+            ...
+            ...
         </clusterKey>
     </keyPersistence>
 
     <!--
     Specifies persistent settings for Ignite cache values.
+
     Note: required element
+
+    Attributes:
+      1) class      [required] - java class name for Ignite cache value
+      2) strategy   [required] - one of three possible persistent strategies:
+            a) PRIMITIVE - stores key value as is, by mapping it to Cassandra table column with corresponding type.
+                Should be used only for simple java types (int, long, String, double, Date) which could be mapped
+                to corresponding Cassadra types.
+            b) BLOB - stores key value as BLOB, by mapping it to Cassandra table column with blob type.
+                Could be used for any java object. Conversion of java object to BLOB is handled by "serializer"
+                which could be specified in serializer attribute (see below).
+            c) POJO - stores each field of an object as a column having corresponding type in Cassandra table.
+                Provides ability to utilize Cassandra secondary indexes for object fields.
+      3) serializer [optional] - specifies serializer class for BLOB strategy. Shouldn't be used for PRIMITIVE and
+        POJO strategies. Available implementations:
+            a) org.apache.ignite.cache.store.cassandra.utils.serializer.JavaSerializer - uses standard Java
+                serialization framework
+            b) org.apache.ignite.cache.store.cassandra.utils.serializer.KryoSerializer - uses Kryo
+                serialization framework
+      4) column     [optional] - specifies column name for PRIMITIVE and BLOB strategies where to store value.
+        If not specified column having 'value' name will be used. Shouldn't be used for POJO strategy.
     -->
-    <valuePersistence class="org.apache.ignite.tests.pojos.Person"
-                      strategy="POJO"
-                      serializer="org.apache.ignite.cache.store.cassandra.utils.serializer.KryoSerializer">
-        <field name="firstName" column="first_name" />
-        <field name="lastName" column="last_name" />
-        <field name="age" />
-        <field name="married" index="true"/>
-        <field name="height" />
-        <field name="weight" />
-        <field name="birthDate" column="birth_date" />
-        <field name="phones" />
+    <valuePersistence class="org.mycompany.MyValueClass" strategy="..." serializer="..." column="">
+        <!--
+         Specifies mapping from POJO field to Cassandra table column.
+
+         Note: required element
+
+         Attributes:
+           1) name         [required] - POJO field name
+           2) column       [optional] - Cassandra table column name. If not specified lowercase
+              POJO field name will be used.
+           3) static       [optional] - boolean flag which specifies that column is static withing a given partition
+           4) index        [optional] - boolean flag specifying that secondary index should be created for the field
+           5) indexClass   [optional] - custom index java class name if you want to use custom index
+           6) indexOptions [optional] - custom index options
+        -->
+        <field name="firstName" column="first_name" static="..." index="..." indexClass="..." indexOptions="..."/>
+        ...
+        ...
     </valuePersistence>
 </persistence>
 ```
