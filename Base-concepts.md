@@ -382,6 +382,3 @@ If you selected the second option from the list above, you have to use `<field>`
 | index  | no | <sup>Boolean flag specifying that secondary index should be created for the field.|
 | indexClass  | no | <sup>Custom index java class name, in case you want to use custom index.|
 | indexOptions  | no | <sup>Custom index options.|
-
-
-#Samples
