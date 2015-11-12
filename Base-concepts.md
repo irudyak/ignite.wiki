@@ -304,7 +304,7 @@ If you are using POJO persistence strategy you have two option:
 
 * **Specify persistence details inside 'keyPersistence' tag** - in a such case, you have to specify **partition key** fields mapping to Cassandra table columns inside `partitionKey` tag. This tag is used just as a container for mapping settings and doesn't have any attributes. Optionally (if you are going to use cluster key) you can also specify **cluster key** fields mapping to appropriate Cassandra table columns inside `clusterKey` tag. This tag is used just as a container for mapping settings and doesn't have any attributes. 
 
-Next two sections are providing detailed specification for **partition** and **cluster** key fields mappings (which makes sense if you choose option two from the above list).
+Next two sections are providing detailed specification for **partition** and **cluster** key fields mappings (which makes sense if you choose second option from the list above).
 
 #### partitionKey
 
@@ -312,12 +312,12 @@ Next two sections are providing detailed specification for **partition** and **c
 
 Used just as a container to specify **Ignite cache** KEY object fields, which should be used as a **partition key** fields in Cassandra table and specifies fields mappings to table columns. 
 
-Mapping are specified by using `field` tag having such attributes:
+Mapping are specified by using `<field>` tag having such attributes:
 
 | **Attribute**      | **Required**      | **Description**          |
 | :-------------| :-------------| :----------------|
 | name      | yes | <sup>POJO object field name. |
-| column  | no | <sup>Cassandra table column name. If not specified lowercase POJO field name will be used..|
+| column  | no | <sup>Cassandra table column name. If not specified lowercase POJO field name will be used.|
 
 #### clusterKey
 
@@ -325,12 +325,12 @@ Mapping are specified by using `field` tag having such attributes:
 
 Used just as a container to specify **Ignite cache** KEY object fields, which should be used as a **cluster key** fields in Cassandra table and specifies fields mappings to table columns. 
 
-Mapping are specified by using `field` tag having such attributes:
+Mapping are specified by using `<field>` tag having such attributes:
 
 | **Attribute**      | **Required**      | **Description**          |
 | :-------------| :-------------| :----------------|
 | name      | yes | <sup>POJO object field name. |
-| column  | no | <sup>Cassandra table column name. If not specified lowercase POJO field name will be used..|
+| column  | no | <sup>Cassandra table column name. If not specified lowercase POJO field name will be used.|
 | sort      | no | <sup>Specifies sort order for the field (**asc** or **desc**). |
 
 ### valuePersistence
@@ -372,7 +372,16 @@ If you are using POJO persistence strategy you have two option (similar to two o
   
 * **Specify persistence details inside 'valuePersistence' tag** - in a such case, you have to specify your POJO fields mapping to Cassandra table columns inside `valuePersistence` tag.  
 
+If you selected the second option from the list above, you have to use `<field>` tag to specify POJO fields to Cassandra table columns mapping. The tag has following attributes:
 
+| **Attribute**      | **Required**      | **Description**          |
+| :-------------| :-------------| :----------------|
+| name      | yes | <sup>POJO object field name. |
+| column  | no | <sup>Cassandra table column name. If not specified lowercase POJO field name will be used.|
+| static  | no | <sup>Boolean flag which specifies that column is static withing a given partition.|
+| index  | no | <sup>Boolean flag specifying that secondary index should be created for the field.|
+| indexClass  | no | <sup>Custom index java class name, in case you want to use custom index.|
+| indexOptions  | no | <sup>Custom index options.|
 
 
 
