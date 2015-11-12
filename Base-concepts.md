@@ -271,7 +271,17 @@ Persistent settings for Ignite cache keys. These settings specify how key object
 
 | **Attribute**      | **Required**      | **Description**          |
 | :-------------| :-------------| :----------------|
-| class      | yes | <sup>Java class name for Ignite cache keys |
-| strategy  | yes | <sup>One of three possible persistent strategies which controls how object should be persisted/loaded to/from Cassandra table|
-| serializer | no | <sup>Serializer class for BLOB strategy. Shouldn't be used for PRIMITIVE and POJO strategies. Available implementations|
-| column | no | <sup>Column name for PRIMITIVE and BLOB strategies where to store key value. If not specified, column having 'key' name will be used. Attribute shouldn't be specified for POJO strategy|
+| class      | yes | <sup>Java class name for Ignite cache keys. |
+| strategy  | yes | <sup>Specifies one of three possible persistent strategies (see below) which controls how object should be persisted/loaded to/from Cassandra table.|
+| serializer | no | <sup>Serializer class for BLOB strategy (see below for available implementations). Shouldn't be used for PRIMITIVE and POJO strategies.|
+| column | no | <sup>Column name for PRIMITIVE and BLOB strategies where to store key value. If not specified, column having 'key' name will be used. Attribute shouldn't be specified for POJO strategy.|
+
+Persistence strategies
+
+| **Name**      | **Description**      |
+| :-------------| :-------------|
+| PRIMITIVE     | <sup>Stores value as is, by mapping it to Cassandra table column with corresponding type. Should be used only for simple java types (int, long, String, double, Date) which could be directly mapped to corresponding Cassadra types. Use this [link](http://docs.datastax.com/en/developer/java-driver/2.0/java-driver/reference/javaClass2Cql3Datatypes_r.html) to figure out Java to Cassandra types mapping. |
+| BLOB     | <sup>Stores value as BLOB, by mapping it to Cassandra table column with blob type. Could be used for any java object. Conversion of java object to BLOB is handled by "serializer" which could be specified in serializer attribute of **keyPersistence** container. |
+| POJO     | <sup>Stores each field of an object as a column having corresponding type in Cassandra table. Provides ability to utilize Cassandra secondary indexes for object fields. Could be used only for POJO objects following Java Beans convention and having their fields of [simple java type which could be directly mapped to corresponding Cassandra types](http://docs.datastax.com/en/developer/java-driver/1.0/java-driver/reference/javaClass2Cql3Datatypes_r.html).|
+
+
