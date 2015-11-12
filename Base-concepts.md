@@ -251,3 +251,9 @@ In the next chapters you'll find what child elements could be placed inside pers
 Cassandra keyspace options which should be used to create the keyspace specified in **keyspace** attribute of persistence settings container. Such a keyspace will be created only if it doesn't exist and if account used to connect to Cassandra has appropriate permissions.
 
 Text specified in this XML element is just a chunk of [CREATE KEYSPACE](http://docs.datastax.com/en/cql/3.0/cql/cql_reference/create_keyspace_r.html) Cassandra DDL statement which goes after **WITH** keyword.
+
+### tableOptions
+
+Cassandra table options which should be used to create the table specified in **table** attribute of persistence settings container. Such a table will be created only if it doesn't exist and if account used to connect to Cassandra has appropriate permissions.
+
+Text specified in this XML element is just a chunk of [CREATE TABLE](http://docs.datastax.com/en/cql/3.0/cql/cql_reference/create_table_r.html) Cassandra DDL statement which goes after **WITH** keyword.
