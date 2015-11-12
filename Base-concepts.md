@@ -233,10 +233,11 @@ Attributes:
 
 Below are provided all the details about persistence descriptor configuration and its elements:
 
-## persistence
+## persistence 
+
+<table><tr valign="middle"><td>:red_circle:</td><td style="font-size: 7pt;">Required element</td></tr></table>
 
 Root container for persistence settings configuration.
-
 
 | **Attribute**      | **Required**      | **Description**          |
 | :-------------| :-------------| :----------------|
@@ -248,12 +249,29 @@ In the next chapters you'll find what child elements could be placed inside pers
 
 ### keyspaceOptions
 
+<table><tr valign="middle"><td>:large_blue_circle:</td><td style="font-size: 7pt;">Optional element</td></tr></table>
+
 Cassandra keyspace options which should be used to create the keyspace specified in **keyspace** attribute of persistence settings container. Such a keyspace will be created only if it doesn't exist and if account used to connect to Cassandra has appropriate permissions.
 
 Text specified in this XML element is just a chunk of [CREATE KEYSPACE](http://docs.datastax.com/en/cql/3.0/cql/cql_reference/create_keyspace_r.html) Cassandra DDL statement which goes after **WITH** keyword.
 
 ### tableOptions
 
+<table><tr valign="middle"><td>:large_blue_circle:</td><td style="font-size: 7pt;">Optional element</td></tr></table>
+
 Cassandra table options which should be used to create the table specified in **table** attribute of persistence settings container. Such a table will be created only if it doesn't exist and if account used to connect to Cassandra has appropriate permissions.
 
 Text specified in this XML element is just a chunk of [CREATE TABLE](http://docs.datastax.com/en/cql/3.0/cql/cql_reference/create_table_r.html) Cassandra DDL statement which goes after **WITH** keyword.
+
+### keyPersistence
+
+<table><tr valign="middle"><td>:red_circle:</td><td style="font-size: 7pt;">Required element</td></tr></table>
+
+Persistent settings for Ignite cache keys. These settings specify how key objects from Ignite cache should be stored/loaded to/from Cassandra table.
+
+| **Attribute**      | **Required**      | **Description**          |
+| :-------------| :-------------| :----------------|
+| class      | yes | <sup>Java class name for Ignite cache keys |
+| strategy  | yes | <sup>One of three possible persistent strategies which controls how object should be persisted/loaded to/from Cassandra table|
+| serializer | no | <sup>Serializer class for BLOB strategy. Shouldn't be used for PRIMITIVE and POJO strategies. Available implementations|
+| column | no | <sup>Column name for PRIMITIVE and BLOB strategies where to store key value. If not specified, column having 'key' name will be used. Attribute shouldn't be specified for POJO strategy|
