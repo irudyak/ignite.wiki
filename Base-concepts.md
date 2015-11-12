@@ -39,7 +39,7 @@ There are two main properties which should be specified for `CassandraCacheStore
 
 In the below section these two beans and their configuration settings will be described in details.
 
-##DataSourceBean
+#DataSourceBean
 
 This bean stores all the details required for Cassandra database connection and CRUD operations. In the table below you can find all the bean properties:
 
@@ -70,7 +70,7 @@ This bean stores all the details required for Cassandra database connection and 
 | socketOptions |  | <sup>Specifies low-level socket options for the connections kept to the Cassandra hosts |
 | nettyOptions |  | <sup>Hooks that allow clients to customize Cassandra driver's underlying Netty layer |
 
-##PersistenceSettingsBean
+#PersistenceSettingsBean
 
 This bean stores all the details(keyspace, table, partition options, POJO fields mapping and etc...) of how objects (keys and values) should be persisted into Cassandra database.
 
@@ -80,7 +80,7 @@ Here is the generic example of a XML configuration document (persistence descrip
 
 ```xml
 <!--
-Root container for persistence settings specification.
+Root container for persistence settings configuration.
 
 Note: required element
 
@@ -231,11 +231,7 @@ Attributes:
 </persistence>
 ```
 
-The table below provides all the details about persistence descriptor configuration and its elements:
+Below are provided all the details about persistence descriptor configuration and its elements:
 
-<table>
-  <tr>
-    <td><b>Element</b></td>
-    <td>Description</b></td>
-  </tr>
-</table>
+## persistence
+Root container for persistence settings configuration.
