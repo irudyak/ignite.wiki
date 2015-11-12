@@ -14,4 +14,4 @@ It functions pretty much the same way like [CacheJdbcBlobStore](https://apacheig
 
 # Index
 
-* [Base concepts](#Base-concepts) - aaa
+* [Base concepts](#Base concepts) - aaa
