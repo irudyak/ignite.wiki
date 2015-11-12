@@ -11,4 +11,7 @@ It functions pretty much the same way like [CacheJdbcBlobStore](https://apacheig
 7. Supports Cassandra [secondary indexes](http://docs.datastax.com/en/cql/3.0/cql/cql_reference/create_index_r.html) (including custom indexes) through persistence configuration settings for particular Ignite cache or such settings could be detected automatically if you configured [SQL Indexes by Annotations](https://apacheignite.readme.io/docs/sql-queries#configuring-sql-indexes-by-annotations) by using `@QuerySqlField(index = true)` annotation
 8. Supports sort order for Cassandra cluster key fields through persistence configuration settings or such settings could be detected automatically if you are using `@QuerySqlField(descending = true)` annotation.
 9. Supports [Affinity Collocation](https://apacheignite.readme.io/docs/affinity-collocation) for the POJO key classes having one of their fields annotated by `@AffinityKeyMapped`. In a such way, key-values pairs which were stored on one node in Ignite cache will be also stored (collocated) on one node in Cassandra.
- 
+
+# Index
+
+* [Base concepts](#Base-concepts) - aaa
