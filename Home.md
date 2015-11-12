@@ -14,4 +14,4 @@ It functions pretty much the same way like [CacheJdbcBlobStore](https://apacheig
 
 # Index
 
-* [Base concepts](https://github.com/irudyak/ignite/wiki/Base-concepts) - describes base concepts of the module and how to configure Ignite Cache to be persisted/loaded to/from Cassandra database
+* [Base concepts](https://github.com/irudyak/ignite/wiki/Base-concepts) - base concepts and how to configure Ignite Cache to be persisted/loaded to/from Cassandra database
