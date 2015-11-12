@@ -1,0 +1,25 @@
+List of third party dependencies required by Cassandra module:
+
+```xml
+<dependency>
+   <groupId>commons-beanutils</groupId>
+   <artifactId>commons-beanutils</artifactId>
+   <version>1.8.3</version>
+</dependency>
+```
+
+```xml
+<dependency>
+    <groupId>com.esotericsoftware</groupId>
+    <artifactId>kryo</artifactId>
+    <version>3.0.3</version>
+</dependency>
+```
+
+```xml
+<dependency>
+    <groupId>com.datastax.cassandra</groupId>
+    <artifactId>cassandra-driver-core</artifactId>
+    <version>${cassandra.version}</version>
+</dependency>
+```
