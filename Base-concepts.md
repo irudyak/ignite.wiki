@@ -243,3 +243,9 @@ Root container for persistence settings configuration.
 | keyspace      | yes | <sup>Keyspace for Cassandra tables which should be used to store key/value pairs. If keyspace doesn't exist it will be created (if specified Cassandra account has appropriate permissions). |
 | table  | yes | <sup>Cassandra tables which should be used to store key/value pairs. If table doesn't exist it will be created (if specified Cassandra account has appropriate permissions).|
 | ttl | no | <sup>Expiration period for the table rows (in seconds). Use this [link](http://docs.datastax.com/en/cql/3.1/cql/cql_using/use_expire_c.html) to read more about Cassandra ttl.|
+
+In the next chapters you'll find what child elements could be placed inside persistence settings container.
+
+### keyspaceOptions
+
+Cassandra keyspace options which should be used to create provided keyspace if it doesn't exist.
