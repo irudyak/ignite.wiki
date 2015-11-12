@@ -234,4 +234,12 @@ Attributes:
 Below are provided all the details about persistence descriptor configuration and its elements:
 
 ## persistence
+
 Root container for persistence settings configuration.
+
+
+| **Attribute**      | **Description**          |
+| :-------------| :----------------|
+| keyspace      |  |
+| table  |  |
+| ttl |  |
