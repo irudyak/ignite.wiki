@@ -384,4 +384,4 @@ If you selected the second option from the list above, you have to use `<field>`
 | indexOptions  | no | <sup>Custom index options.|
 
 
-
+#Samples
