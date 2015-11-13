@@ -194,3 +194,20 @@ Persistence setting for Ignite cache with keys of `Integer` and values of `byte[
 </persistence>
 ```
 Keys will be stored in `key` column (which is used by default if `column` attribute wasn't specified). Values will be stored in `value` column.
+
+# Example 3
+Persistence setting for Ignite cache with keys of `Integer` and values of `byte[]` types, to be both persisted as `BLOB`.
+```xml
+<persistence keyspace="test1" table="my_table">
+    <!-- By default Java standard serialization is going to be used -->
+    <keyPersistence class="java.lang.Integer"
+                    strategy="BLOB"
+                    column="key"/>
+
+    <!-- Kryo serialization specified to be used -->
+    <valuePersistence class="org.apache.ignite.tests.pojos.Person"
+                      strategy="BLOB"
+                      serializer="org.apache.ignite.cache.store.cassandra.utils.serializer.KryoSerializer"
+                      column="value"/>
+</persistence>
+```
