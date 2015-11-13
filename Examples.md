@@ -173,5 +173,5 @@ Finally, the last piece which wasn't still described is persistence settings con
 ```
 In the configuration above, we can see that Cassandra `test1.blob_test1` table will be used to store key/value objects for **cache1** cache. Key objects of the cache will be stored as **integer** in `key` column. Value objects of the cache will be stored as **blob** in `value` column. For more information about persistence settings configuration visit this [link](https://github.com/irudyak/ignite/wiki/Base-concepts#persistencesettingsbean) from [Base concepts](https://github.com/irudyak/ignite/wiki/Base-concepts) page.
 
-In the next sections will be provided more examples of persistence settings configuration for different kind of persistence strategies (see more details about persistence strategies in [Base concepts](https://github.com/irudyak/ignite/wiki/Base-concepts)).
+Next sections will provide examples of persistence settings configuration for different kind of persistence strategies (see more details about persistence strategies in [Base concepts](https://github.com/irudyak/ignite/wiki/Base-concepts)).
 
