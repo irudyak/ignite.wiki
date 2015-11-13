@@ -372,3 +372,20 @@ Lets first look at the root tag:
 ```xml
 <persistence keyspace="test1" table="my_table" ttl="86400">
 ```
+It specifies that Ignite cache keys and values should be stored in `test1.my_table` table and that data in each row [expires](http://docs.datastax.com/en/cql/3.1/cql/cql_using/use_expire_c.html) after 86400 sec which is 24 hours.
+
+Then we can see the advanced settings for Cassandra keyspace. The setting will be used to create keyspace if it's not exist.
+```xml
+<keyspaceOptions>
+    REPLICATION = {'class' : 'SimpleStrategy', 'replication_factor' : 3}
+    AND DURABLE_WRITES = true
+</keyspaceOptions>
+```
+
+Then in analogy to keyspace setting we can see table advanced setting, which will be used only for table creation.
+```xml
+<tableOptions>
+    comment = 'A most excellent and useful table'
+    AND read_repair_chance = 0.2
+</tableOptions>
+```
