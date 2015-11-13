@@ -234,9 +234,6 @@ public class Person {
     private Date birthDate;
     private List<String> phones;
 
-    public Person() {
-    }
-
     public void setFirstName(String name) {
         firstName = name;
     }
@@ -407,3 +404,43 @@ Next section specifies how Ignite cache keys should be persisted:
     </clusterKey>
 </keyPersistence>
 ```
+
+Lets assume that `org.apache.ignite.tests.pojos.PersonId` has such implementation:
+```java
+public class PersonId {
+    private String companyCode;
+    private String departmentCode;
+    private int personNumber;
+
+    public void setCompanyCode(String code) {
+        companyCode = code;
+    }
+
+    public String getCompanyCode() {
+        return companyCode;
+    }
+
+    public void setDepartmentCode(String code) {
+        departmentCode = code;
+    }
+
+    public String getDepartmentCode() {
+        return departmentCode;
+    }
+
+    public void setPersonNumber(int number) {
+        personNumber = number;
+    }
+
+    public int getPersonNumber() {
+        return personNumber;
+    }
+}
+```
+In this case Ignite cache keys of `org.apache.ignite.tests.pojos.PersonId` type will be persisted into a set of Cassandra table columns representing `PARTITION` and `CLUSTER` key using such mapping rule:
+
+| POJO field    | Table column     | Column type |
+| :-------------| :----------------| :----------|
+| companyCode     | company        | text    |
+| departmentCode  | department         | text    |
+| personNumber    | number              | int     |
