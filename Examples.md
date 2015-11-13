@@ -322,17 +322,13 @@ Persistence setting for Ignite cache with keys of custom POJO `org.apache.ignite
 
 ```xml
 <persistence keyspace="test1" table="my_table" ttl="86400">
-    <!--
-    Cassandra keyspace options which should be used to create provided keyspace if it doesn't exist.
-    -->
+    <!-- Cassandra keyspace options which should be used to create provided keyspace if it doesn't exist -->
     <keyspaceOptions>
         REPLICATION = {'class' : 'SimpleStrategy', 'replication_factor' : 3}
         AND DURABLE_WRITES = true
     </keyspaceOptions>
 
-    <!--
-    Cassandra table options which should be used to create provided table if it doesn't exist.
-    -->
+    <!-- Cassandra table options which should be used to create provided table if it doesn't exist -->
     <tableOptions>
         comment = 'A most excellent and useful table'
         AND read_repair_chance = 0.2
