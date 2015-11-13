@@ -196,7 +196,7 @@ Persistence setting for Ignite cache with keys of `Integer` type to be persisted
 Keys will be stored in `key` column (which is used by default if `column` attribute wasn't specified). Values will be stored in `value` column.
 
 # Example 3
-Persistence setting for Ignite cache with keys of `Integer` type and values of **any** type, both to be persisted as `BLOB` in Cassandra.
+Persistence setting for Ignite cache with keys of `Integer` type and values of **any** type, both to be persisted as `blob` in Cassandra.
 ```xml
 <persistence keyspace="test1" table="my_table">
     <!-- By default Java standard serialization is going to be used -->
@@ -210,3 +210,5 @@ Persistence setting for Ignite cache with keys of `Integer` type and values of *
 </persistence>
 ```
 Keys will be stored in `key` column having `blob` type and using [Java standard serialization](https://docs.oracle.com/javase/tutorial/jndi/objects/serial.html). Values will be stored in `value` column having 'blob' type and using [Kryo serialization](https://github.com/EsotericSoftware/kryo).
+
+# Example 4
