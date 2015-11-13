@@ -183,3 +183,4 @@ Persistence setting for Ignite cache with keys of Integer and values of String t
     <valuePersistence class="java.lang.String" strategy="PRIMITIVE" />
 </persistence>
 ```
+Keys will be stored in `my_key` column of `test1.primitive_test1` table. Values will be stored in `value` column (which is used by default if 'column' attribute wasn't specified).
