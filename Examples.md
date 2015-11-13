@@ -212,7 +212,7 @@ Persistence setting for Ignite cache with keys of `Integer` type and values of *
 Keys will be stored in `key` column having `blob` type and using [Java standard serialization](https://docs.oracle.com/javase/tutorial/jndi/objects/serial.html). Values will be stored in `value` column having 'blob' type and using [Kryo serialization](https://github.com/EsotericSoftware/kryo).
 
 # Example 4
-Persistence setting for Ignite cache with keys of `Integer` type to be persisted as 'int' in Cassandra and values of custom POJO 'org.apache.ignite.tests.pojos.Person' type. Specified custom POJO type will be dynamically analyzed and values of this type will be persisted in a set of table columns, so that each POJO field will be mapped to appropriate table column.
+Persistence setting for Ignite cache with keys of `Integer` type to be persisted as `int` in Cassandra and values of custom POJO `org.apache.ignite.tests.pojos.Person` type. Specified custom POJO type will be dynamically analyzed and values of this type will be persisted into a set of table columns, so that each POJO field will be mapped to appropriate table column.
 
 ```xml
 <persistence keyspace="test1" table="my_table">
@@ -220,3 +220,133 @@ Persistence setting for Ignite cache with keys of `Integer` type to be persisted
     <valuePersistence class="org.apache.ignite.tests.pojos.Person" strategy="POJO"/>
 </persistence>
 ```
+Keys will be stored in `key` column having `int` type. 
+
+Now lets imagine that `org.apache.ignite.tests.pojos.Person` class has such implementation:
+```java
+public class Person implements Externalizable {
+    private String firstName;
+    private String lastName;
+    private int age;
+    private boolean married;
+    private long height;
+    private float weight;
+    private Date birthDate;
+    private List<String> phones;
+
+    public Person() {
+    }
+
+    public Person(String firstName, String lastName, int age, boolean married,
+        long height, float weight, Date birthDate, List<String> phones) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.age = age;
+        this.married = married;
+        this.height = height;
+        this.weight = weight;
+        this.birthDate = birthDate;
+        this.phones = phones;
+    }
+
+    @Override public void writeExternal(ObjectOutput out) throws IOException {
+        out.writeObject(firstName);
+        out.writeObject(lastName);
+        out.writeInt(age);
+        out.writeBoolean(married);
+        out.writeLong(height);
+        out.writeFloat(weight);
+        out.writeObject(birthDate);
+        out.writeObject(phones);
+    }
+
+    @Override public void readExternal(ObjectInput in) throws IOException, ClassNotFoundException {
+        firstName = (String)in.readObject();
+        lastName = (String)in.readObject();
+        age = in.readInt();
+        married = in.readBoolean();
+        height = in.readLong();
+        weight = in.readFloat();
+        birthDate = (Date)in.readObject();
+        phones = (List<String>)in.readObject();
+    }
+
+    public void setFirstName(String name) {
+        firstName = name;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public void setLastName(String name) {
+        lastName = name;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public void setAge(int age) {
+        this.age = age;
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    public void setMarried(boolean married) {
+        this.married = married;
+    }
+
+    public boolean getMarried() {
+        return married;
+    }
+
+    public void setHeight(long height) {
+        this.height = height;
+    }
+
+    public long getHeight() {
+        return height;
+    }
+
+    public void setWeight(float weight) {
+        this.weight = weight;
+    }
+
+    public float getWeight() {
+        return weight;
+    }
+
+    public void setBirthDate(Date date) {
+        birthDate = date;
+    }
+
+    public Date getBirthDate() {
+        return birthDate;
+    }
+
+    public void setPhones(List<String> phones) {
+        this.phones = phones;
+    }
+
+    public List<String> getPhones() {
+        return phones;
+    }
+}
+```
+
+In this case Ignite cache values of `org.apache.ignite.tests.pojos.Person` type will be persisted into a set of Cassandra table columns using such dynamically configured mapping rule:
+
+| POJO field    | Table column     | Column type |
+| :-------------| :----------------| :----------|
+| firstName     | firstname        | text    |
+| lastName      | lastname         | text    |
+| age           | age              | int     |
+| married       | married          | boolean |
+| height        | height           | bigint    |
+| weight        | weight           | float    |
+| birthDate     | birthdate        | timestamp    |
+
+As you can see from the table above, `phones` field will not be persisted into table. That's because it's not of simple java type which could be directly mapped to appropriate [Cassandra type](http://docs.datastax.com/en/developer/java-driver/1.0/java-driver/reference/javaClass2Cql3Datatypes_r.html). 
