@@ -162,4 +162,13 @@ Now lets look at the specification of `cassandraAdminDataSource` from `org/apach
 </beans>
 ```
 
-For more information about Cassandra data source connection configuration visit this [link](https://github.com/irudyak/ignite/wiki/Base-concepts#datasourcebean) from [Base concepts](https://github.com/irudyak/ignite/wiki/Base-concepts) page.
+For more details about Cassandra data source connection configuration visit this [link](https://github.com/irudyak/ignite/wiki/Base-concepts#datasourcebean) from [Base concepts](https://github.com/irudyak/ignite/wiki/Base-concepts) page.
+
+Finally, the last piece which wasn't still described is persistence settings configuration. Lets look at the `cache1_persistence_settings` from the `org/apache/ignite/tests/persistence/blob/persistence-settings-1.xml` test resource.
+```xml
+<persistence keyspace="test1" table="blob_test1">
+    <keyPersistence class="java.lang.Integer" strategy="PRIMITIVE" />
+    <valuePersistence strategy="BLOB"/>
+</persistence>
+```
+In the configuration above we can see that Cassandra **test1.blob_test1** table will be used to store key/value objects for **cache1** cache. Key objects of the cache will be stored as **integer** in `key` column. Value objects of the cache will be stored as **blob** in `value` column.
