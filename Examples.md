@@ -186,7 +186,7 @@ Persistence setting for Ignite cache with keys of `Integer` type to be persisted
 Keys will be stored in `my_key` column. Values will be stored in `value` column (which is used by default if `column` attribute wasn't specified).
 
 # Example 2
-Persistence setting for Ignite cache with keys of `Integer` type to be persisted as `int` in Cassandra and values of **any** type to be persisted as `blob` in Cassandra. The only solution for this situation is to store value as a `BLOB` in Cassandra table.
+Persistence setting for Ignite cache with keys of `Integer` type to be persisted as `int` in Cassandra and values of `any` type (you don't need to specify the type for BLOB persistence strategy) to be persisted as `blob` in Cassandra. The only solution for this situation is to store value as a `BLOB` in Cassandra table.
 ```xml
 <persistence keyspace="test1" table="my_table">
     <keyPersistence class="java.lang.Integer" strategy="PRIMITIVE" />
@@ -196,7 +196,7 @@ Persistence setting for Ignite cache with keys of `Integer` type to be persisted
 Keys will be stored in `key` column (which is used by default if `column` attribute wasn't specified). Values will be stored in `value` column.
 
 # Example 3
-Persistence setting for Ignite cache with keys of `Integer` and values of **any** type (for BLOB ), to be both persisted as `BLOB`.
+Persistence setting for Ignite cache with keys of `Integer` type and values of **any** type, both to be persisted as `BLOB` in Cassandra.
 ```xml
 <persistence keyspace="test1" table="my_table">
     <!-- By default Java standard serialization is going to be used -->
@@ -209,4 +209,4 @@ Persistence setting for Ignite cache with keys of `Integer` and values of **any*
                       serializer="org.apache.ignite.cache.store.cassandra.utils.serializer.KryoSerializer"/>
 </persistence>
 ```
-Value of `Integer` will be per
+Keys will be stored in `key` column having `blob` type and using [Java standard serialization](https://docs.oracle.com/javase/tutorial/jndi/objects/serial.html). Values will be stored in `value` column having 'blob' type and using [Kryo serialization](https://github.com/EsotericSoftware/kryo).
