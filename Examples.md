@@ -446,3 +446,20 @@ In this case Ignite cache keys of `org.apache.ignite.tests.pojos.PersonId` type 
 | personNumber    | number              | int     |
 
 In addition to that, combination of columns `(company, department)` will be used as Cassandra `PARTITION` key and column `number` will be used as a `CLUSTER` key sorted in descending order.
+
+Finally lets more to the last section, which specifies persistence settings for Ignite cache values:
+```xml
+<valuePersistence class="org.apache.ignite.tests.pojos.Person"
+                  strategy="POJO"
+                  serializer="org.apache.ignite.cache.store.cassandra.utils.serializer.KryoSerializer">
+    <!-- Mapping from POJO field to Cassandra table column -->
+    <field name="firstName" column="first_name" />
+    <field name="lastName" column="last_name" />
+    <field name="age" />
+    <field name="married" index="true"/>
+    <field name="height" />
+    <field name="weight" />
+    <field name="birthDate" column="birth_date" />
+    <field name="phones" />
+</valuePersistence>
+```
