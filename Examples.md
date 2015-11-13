@@ -224,7 +224,7 @@ Keys will be stored in `key` column having `int` type.
 
 Now lets imagine that `org.apache.ignite.tests.pojos.Person` class has such implementation:
 ```java
-public class Person implements Externalizable {
+public class Person {
     private String firstName;
     private String lastName;
     private int age;
@@ -247,28 +247,6 @@ public class Person implements Externalizable {
         this.weight = weight;
         this.birthDate = birthDate;
         this.phones = phones;
-    }
-
-    @Override public void writeExternal(ObjectOutput out) throws IOException {
-        out.writeObject(firstName);
-        out.writeObject(lastName);
-        out.writeInt(age);
-        out.writeBoolean(married);
-        out.writeLong(height);
-        out.writeFloat(weight);
-        out.writeObject(birthDate);
-        out.writeObject(phones);
-    }
-
-    @Override public void readExternal(ObjectInput in) throws IOException, ClassNotFoundException {
-        firstName = (String)in.readObject();
-        lastName = (String)in.readObject();
-        age = in.readInt();
-        married = in.readBoolean();
-        height = in.readLong();
-        weight = in.readFloat();
-        birthDate = (Date)in.readObject();
-        phones = (List<String>)in.readObject();
     }
 
     public void setFirstName(String name) {
@@ -349,4 +327,8 @@ In this case Ignite cache values of `org.apache.ignite.tests.pojos.Person` type 
 | weight        | weight           | float    |
 | birthDate     | birthdate        | timestamp    |
 
-As you can see from the table above, `phones` field will not be persisted into table. That's because it's not of simple java type which could be directly mapped to appropriate [Cassandra type](http://docs.datastax.com/en/developer/java-driver/1.0/java-driver/reference/javaClass2Cql3Datatypes_r.html). 
+As you can see from the table above, `phones` field will not be persisted into table. That's because it's not of simple java type which could be directly mapped to [appropriate](http://docs.datastax.com/en/developer/java-driver/1.0/java-driver/reference/javaClass2Cql3Datatypes_r.html) Cassandra type. 
+
+Such kind of fields could be persisted into Cassandra only if you manually specify all mapping details for the object type and if field type itself is implementing `java.io.Serializable` interface. In a such case field will be persisted into a separate table column as 'blob'. See more details in the next example.
+
+# Example 5
