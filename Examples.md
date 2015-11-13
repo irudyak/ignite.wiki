@@ -121,5 +121,6 @@ The next important thing is `CacheStoreFactory` configuration:
 </property>
 ```
 You should use `org.apache.ignite.cache.store.cassandra.CassandraCacheStoreFactory` as a `CacheStoreFactory` for your Ignite cache to utilize Cassandra as a persistent store. For `CassandraCacheStoreFactory` you should specify two required properties:
-* **dataSourceBean** - name of the Spring bean, which specifies all the details about Cassandra database connection. See more details using this [link](https://github.com/irudyak/ignite/wiki/Base-concepts#datasourcebean) to [Base concepts](https://github.com/irudyak/ignite/wiki/Base-concepts).
-* **persistenceSettingsBean** - name of the Spring bean, which specifies all the details about how objects should be persisted into Cassandra database. See more details using this [link](https://github.com/irudyak/ignite/wiki/Base-concepts#persistencesettingsbean) to [Base concepts](https://github.com/irudyak/ignite/wiki/Base-concepts).
+* **dataSourceBean** - name of the Spring bean, which specifies all the details about Cassandra database connection. For more details visit this [link](https://github.com/irudyak/ignite/wiki/Base-concepts#datasourcebean).
+
+* **persistenceSettingsBean** - name of the Spring bean, which specifies all the details about how objects should be persisted into Cassandra database. For more details visit this [link](https://github.com/irudyak/ignite/wiki/Base-concepts#persistencesettingsbean).
