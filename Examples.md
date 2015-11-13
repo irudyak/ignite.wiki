@@ -318,5 +318,4 @@ In this case Ignite cache values of `org.apache.ignite.tests.pojos.Person` type 
 As you can see from the table above, `phones` field will not be persisted into table. That's because it's not of simple java type which could be directly mapped to [appropriate](http://docs.datastax.com/en/developer/java-driver/1.0/java-driver/reference/javaClass2Cql3Datatypes_r.html) Cassandra type. Such kind of fields could be persisted into Cassandra only if you manually specify all mapping details for the object type and if field type itself is implementing `java.io.Serializable` interface. In a such case field will be persisted into a separate table column as `blob`. See more details in the next example.
 
 # Example 5
-Persistence setting for Ignite cache with keys of `Integer` type to be persisted as `int` in Cassandra and values of custom POJO `org.apache.ignite.tests.pojos.Person` type to be persisted into a set of table columns, based on manually specified mapping rules.
-
+Persistence setting for Ignite cache with keys of custom POJO `org.apache.ignite.tests.pojos.PersonId` and values of custom POJO `org.apache.ignite.tests.pojos.Person` types, both to be persisted into a set of table columns based on manually specified mapping rules.
