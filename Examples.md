@@ -1,1 +1,1 @@
-**TBD**
+As described in Based concepts to configure Cassandra as a cache store you need
