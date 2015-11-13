@@ -366,3 +366,9 @@ Persistence setting for Ignite cache with keys of custom POJO `org.apache.ignite
     </valuePersistence>
 </persistence>
 ```
+These persistence settings looks rather complicated. Lets go step by step and analyse them.
+
+Lets first look at the root tag:
+```xml
+<persistence keyspace="test1" table="my_table" ttl="86400">
+```
