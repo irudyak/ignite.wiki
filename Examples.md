@@ -176,11 +176,21 @@ In the configuration above, we can see that Cassandra `test1.blob_test1` table w
 Next sections will provide examples of persistence settings configuration for different kind of persistence strategies (see more details about persistence strategies in [Base concepts](https://github.com/irudyak/ignite/wiki/Base-concepts)).
 
 # Example 1
-Persistence setting for Ignite cache with keys of Integer and values of String types.
+Persistence setting for Ignite cache with keys of `Integer` and values of `String` types.
 ```xml
-<persistence keyspace="test1" table="primitive_test1">
+<persistence keyspace="test1" table="my_table">
     <keyPersistence class="java.lang.Integer" strategy="PRIMITIVE" column="my_key"/>
     <valuePersistence class="java.lang.String" strategy="PRIMITIVE" />
 </persistence>
 ```
-Keys will be stored in `my_key` column of `test1.primitive_test1` table. Values will be stored in `value` column (which is used by default if 'column' attribute wasn't specified).
+Keys will be stored in `my_key` column. Values will be stored in `value` column (which is used by default if `column` attribute wasn't specified).
+
+# Example 2
+Persistence setting for Ignite cache with keys of `Integer` and values of `byte[]` types. The only solution for this situation is to store value as a `BLOB` in Cassandra table.
+```xml
+<persistence keyspace="test1" table="my_table">
+    <keyPersistence class="java.lang.Integer" strategy="PRIMITIVE" />
+    <valuePersistence strategy="BLOB"/>
+</persistence>
+```
+Keys will be stored in `key` column (which is used by default if `column` attribute wasn't specified). Values will be stored in `value` column.
