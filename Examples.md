@@ -237,18 +237,6 @@ public class Person {
     public Person() {
     }
 
-    public Person(String firstName, String lastName, int age, boolean married,
-        long height, float weight, Date birthDate, List<String> phones) {
-        this.firstName = firstName;
-        this.lastName = lastName;
-        this.age = age;
-        this.married = married;
-        this.height = height;
-        this.weight = weight;
-        this.birthDate = birthDate;
-        this.phones = phones;
-    }
-
     public void setFirstName(String name) {
         firstName = name;
     }
@@ -327,8 +315,6 @@ In this case Ignite cache values of `org.apache.ignite.tests.pojos.Person` type 
 | weight        | weight           | float    |
 | birthDate     | birthdate        | timestamp    |
 
-As you can see from the table above, `phones` field will not be persisted into table. That's because it's not of simple java type which could be directly mapped to [appropriate](http://docs.datastax.com/en/developer/java-driver/1.0/java-driver/reference/javaClass2Cql3Datatypes_r.html) Cassandra type. 
-
-Such kind of fields could be persisted into Cassandra only if you manually specify all mapping details for the object type and if field type itself is implementing `java.io.Serializable` interface. In a such case field will be persisted into a separate table column as 'blob'. See more details in the next example.
+As you can see from the table above, `phones` field will not be persisted into table. That's because it's not of simple java type which could be directly mapped to [appropriate](http://docs.datastax.com/en/developer/java-driver/1.0/java-driver/reference/javaClass2Cql3Datatypes_r.html) Cassandra type. Such kind of fields could be persisted into Cassandra only if you manually specify all mapping details for the object type and if field type itself is implementing `java.io.Serializable` interface. In a such case field will be persisted into a separate table column as `blob`. See more details in the next example.
 
 # Example 5
