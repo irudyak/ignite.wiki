@@ -444,3 +444,5 @@ In this case Ignite cache keys of `org.apache.ignite.tests.pojos.PersonId` type 
 | companyCode     | company        | text    |
 | departmentCode  | department         | text    |
 | personNumber    | number              | int     |
+
+In addition to that, combination of columns `(company, department)` will be used as Cassandra `PARTITION` key and column `number` will be used as a `CLUSTER` key sorted in descending order.
