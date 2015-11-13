@@ -175,3 +175,11 @@ In the configuration above, we can see that Cassandra `test1.blob_test1` table w
 
 Next sections will provide examples of persistence settings configuration for different kind of persistence strategies (see more details about persistence strategies in [Base concepts](https://github.com/irudyak/ignite/wiki/Base-concepts)).
 
+# Example 1
+Persistence setting for Ignite cache with keys of Integer and values of String types.
+```xml
+<persistence keyspace="test1" table="primitive_test1">
+    <keyPersistence class="java.lang.Integer" strategy="PRIMITIVE" column="my_key"/>
+    <valuePersistence class="java.lang.String" strategy="PRIMITIVE" />
+</persistence>
+```
