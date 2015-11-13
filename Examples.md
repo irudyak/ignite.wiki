@@ -176,7 +176,7 @@ In the configuration above, we can see that Cassandra `test1.blob_test1` table w
 Next sections will provide examples of persistence settings configuration for different kind of persistence strategies (see more details about persistence strategies in [Base concepts](https://github.com/irudyak/ignite/wiki/Base-concepts)).
 
 # Example 1
-Persistence setting for Ignite cache with keys of `Integer` and values of `String` types.
+Persistence setting for Ignite cache with keys of `Integer` type to be persisted as `int` in Cassandra and values of `String` type to be persisted as `text` in Cassandra.
 ```xml
 <persistence keyspace="test1" table="my_table">
     <keyPersistence class="java.lang.Integer" strategy="PRIMITIVE" column="my_key"/>
@@ -186,7 +186,7 @@ Persistence setting for Ignite cache with keys of `Integer` and values of `Strin
 Keys will be stored in `my_key` column. Values will be stored in `value` column (which is used by default if `column` attribute wasn't specified).
 
 # Example 2
-Persistence setting for Ignite cache with keys of `Integer` and values of `byte[]` types. The only solution for this situation is to store value as a `BLOB` in Cassandra table.
+Persistence setting for Ignite cache with keys of `Integer` type to be persisted as `int` in Cassandra and values of **any** type to be persisted as `blob` in Cassandra. The only solution for this situation is to store value as a `BLOB` in Cassandra table.
 ```xml
 <persistence keyspace="test1" table="my_table">
     <keyPersistence class="java.lang.Integer" strategy="PRIMITIVE" />
@@ -196,18 +196,17 @@ Persistence setting for Ignite cache with keys of `Integer` and values of `byte[
 Keys will be stored in `key` column (which is used by default if `column` attribute wasn't specified). Values will be stored in `value` column.
 
 # Example 3
-Persistence setting for Ignite cache with keys of `Integer` and values of `byte[]` types, to be both persisted as `BLOB`.
+Persistence setting for Ignite cache with keys of `Integer` and values of **any** type (for BLOB ), to be both persisted as `BLOB`.
 ```xml
 <persistence keyspace="test1" table="my_table">
     <!-- By default Java standard serialization is going to be used -->
     <keyPersistence class="java.lang.Integer"
-                    strategy="BLOB"
-                    column="key"/>
+                    strategy="BLOB"/>
 
     <!-- Kryo serialization specified to be used -->
     <valuePersistence class="org.apache.ignite.tests.pojos.Person"
                       strategy="BLOB"
-                      serializer="org.apache.ignite.cache.store.cassandra.utils.serializer.KryoSerializer"
-                      column="value"/>
+                      serializer="org.apache.ignite.cache.store.cassandra.utils.serializer.KryoSerializer"/>
 </persistence>
 ```
+Value of `Integer` will be per
