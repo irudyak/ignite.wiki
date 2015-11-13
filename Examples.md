@@ -463,3 +463,18 @@ Finally lets more to the last section, which specifies persistence settings for 
     <field name="phones" />
 </valuePersistence>
 ```
+
+Lets assume `that org.apache.ignite.tests.pojos.Person` class has the same implementation like in [Example 4](https://github.com/irudyak/ignite/wiki/Examples#example-4). In this case Ignite cache values of `org.apache.ignite.tests.pojos.Person` type will be persisted into a set of Cassandra table columns using such mapping rule:
+
+| POJO field    | Table column     | Column type |
+| :-------------| :----------------| :----------|
+| firstName     | first_name        | text    |
+| lastName      | last_name         | text    |
+| age           | age              | int     |
+| married       | married          | boolean |
+| height        | height           | bigint    |
+| weight        | weight           | float    |
+| birthDate     | birth_date        | timestamp    |
+| phones        | phones           | blob    |
+
+Comparing to [Emaple 4](https://github.com/irudyak/ignite/wiki/Examples#example-4) we can see that now `phones` field will be serialized to `phones` column of `blob` type using [Kryo](https://github.com/EsotericSoftware/kryo) serializer. In addition to that, Cassandra secondary index will be created for the `married` column.
