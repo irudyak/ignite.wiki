@@ -212,3 +212,11 @@ Persistence setting for Ignite cache with keys of `Integer` type and values of *
 Keys will be stored in `key` column having `blob` type and using [Java standard serialization](https://docs.oracle.com/javase/tutorial/jndi/objects/serial.html). Values will be stored in `value` column having 'blob' type and using [Kryo serialization](https://github.com/EsotericSoftware/kryo).
 
 # Example 4
+Persistence setting for Ignite cache with keys of `Integer` type to be persisted as 'int' in Cassandra and values of custom POJO 'org.apache.ignite.tests.pojos.Person' type. Specified custom POJO type will be dynamically analyzed and values of this type will be persisted in a set of table columns, so that each POJO field will be mapped to appropriate table column.
+
+```xml
+<persistence keyspace="test1" table="my_table">
+    <keyPersistence class="java.lang.Integer" strategy="PRIMITIVE"/>
+    <valuePersistence class="org.apache.ignite.tests.pojos.Person" strategy="POJO"/>
+</persistence>
+```
