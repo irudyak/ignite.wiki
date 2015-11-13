@@ -81,7 +81,7 @@ Below is an example of typical configuration for Ignite cache to use Cassandra a
 </beans>
 ```
 
-In the specified example we have two Ignite caches configured **cache1** and **cache2**. So lets look at the configuration details.
+In the specified example we have two Ignite caches configured: `cache1` and `cache2`. So lets look at the configuration details.
 
 Lets start from the cache configuration details. They are pretty similar for both caches (**cache1** and **cache2**) and looks like that:
 
