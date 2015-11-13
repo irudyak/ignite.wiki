@@ -108,5 +108,18 @@ which is required for Ignite cache, if you plane to use persistent store for cac
 
 You can optionally specify [write-behind](https://apacheignite.readme.io/docs/persistent-store#write-behind-caching) setting if you prefer persistent store to be updated asynchronously:
 ```xml
-<property name="WriteBehindEnabled" value="true"/>
+<property name="writeBehindEnabled" value="true"/>
 ```
+
+The next important thing is `CacheStoreFactory` configuration:
+```xml
+<property name="cacheStoreFactory">
+    <bean class="org.apache.ignite.cache.store.cassandra.CassandraCacheStoreFactory">
+        <property name="dataSourceBean" value="cassandraAdminDataSource"/>
+        <property name="persistenceSettingsBean" value="cache1_persistence_settings"/>
+    </bean>
+</property>
+```
+You should use `org.apache.ignite.cache.store.cassandra.CassandraCacheStoreFactory` as a `CacheStoreFactory` for your Ignite cache to utilize Cassandra as a persistent store. For `CassandraCacheStoreFactory` you should specify two required properties:
+* **dataSourceBean** - name of the Spring bean, which specifies all the details about Cassandra database connection. See more details using this [link](https://github.com/irudyak/ignite/wiki/Base-concepts#datasourcebean) to [Base concepts](https://github.com/irudyak/ignite/wiki/Base-concepts).
+* **persistenceSettingsBean** - name of the Spring bean, which specifies all the details about how objects should be persisted into Cassandra database. See more details using this [link](https://github.com/irudyak/ignite/wiki/Base-concepts#persistencesettingsbean) to [Base concepts](https://github.com/irudyak/ignite/wiki/Base-concepts).
