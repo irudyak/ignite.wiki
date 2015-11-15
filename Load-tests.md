@@ -5,5 +5,21 @@ Ignite Cassandra module provides a set of load tests which allows you to simulat
 
 Such kind of measurements could be useful for better understanding of system scalability and sizing.
 
-# Packaging load tests
-Cassandra module load tests are provided as a part of tests source code of the module. Thus first of all you should [compile Ignite distribution](https://apacheignite.readme.io/docs/getting-started#section-building-from-source) from the source code. 
+# Building load tests
+Cassandra module load tests are provided as a part of tests source code of the module. Thus first of all you should [build Ignite distribution](https://apacheignite.readme.io/docs/getting-started#section-building-from-source) from the source code. 
+
+After building Ignite distribution from the source code you will be able to find `target/tests-package` directory inside Cassandra module directory. This directory contains ready to use load tests application for Ignite Cassandra module and has such structure:
+
+* **lib** - directory containing all the required **jars** to communicate with Ignite and Cassandra. If you are going to run load tests for your custom key/value classes, you should create a separate **jar** for them and put it inside this directory (see more details in the next chapters).
+
+* **settings** - directory containing load tests configuration settings like Cassandra and Ignite connection details, persistent settings and so on (see more details in the next chapters).
+
+* **cassandra-load-tests.bat** - shell script for MS Windows, to run persistence load tests directly against Cassandra cluster (passing Ignite layer). This test allows you to measure the performance of direct key/value persistence operations for your Cassandra cluster bypassing Ignite cluster. This could be rather useful, cause based on the test results you'll be able to select Cassandra cluster of appropriate capacity to be used as a persistence store for your cache.
+
+* **cassandra-load-tests.sh**
+
+* **ignite-load-tests.bat**
+
+* **ignite-load-tests.sh**
+
+
