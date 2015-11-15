@@ -104,7 +104,7 @@ First of all we can see that [read-through and write-through](https://apacheigni
 <property name="readThrough" value="true"/>
 <property name="writeThrough" value="true"/>
 ```
-which is required for Ignite cache, if you plane to use persistent store for cache entries which expired.
+which is required for Ignite cache, if you plan to use persistent store for cache entries which expired.
 
 You can optionally specify [write-behind](https://apacheignite.readme.io/docs/persistent-store#write-behind-caching) setting if you prefer persistent store to be updated asynchronously:
 ```xml
