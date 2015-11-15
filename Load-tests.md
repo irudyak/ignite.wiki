@@ -32,9 +32,9 @@ Now lets take a look at load tests scenarios and configuration details.
 Both `Cassandra` and `Ignite` load tests are using exactly the same scenarios, consisting of such set of steps:
 
 1. Drops Cassandra table previous used for load tests execution.
-2. Execute load test for single *WRITE* operation (see more details below).
-3. Execute load test for signle *READ* operation (see more details below).
-4. Execute load test for *BULK_READ* operation (see more details below).
+2. Execute load test for single **WRITE** operation (see more details below).
+3. Execute load test for signle **READ** operation (see more details below).
+4. Execute load test for **BULK_READ** operation (see more details below).
 5. Drops Cassandra table previous used for load tests execution.
-6. Execute load test for *BULK_READ* operation (see more details below).
+6. Execute load test for **BULK_READ** operation (see more details below).
 7. Drops Cassandra table previous used for load tests execution.
