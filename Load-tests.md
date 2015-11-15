@@ -16,7 +16,7 @@ After building Ignite distribution from the source code you will be able to find
 
 * **cassandra-load-tests.bat** - shell script for MS Windows, to run persistence load tests directly against Cassandra cluster. This test allows you to measure the performance of direct key/value persistence operations for your Cassandra cluster bypassing Ignite cluster. This could be rather useful, cause based on the test results you'll be able to select Cassandra cluster of appropriate capacity to be used as a persistence store for your Ignite cache.
 
-* **cassandra-load-tests.sh**
+* **cassandra-load-tests.sh** - shell script for Linux, to run persistence load tests directly agains Cassandra cluster. 
 
 * **ignite-load-tests.bat**
 
