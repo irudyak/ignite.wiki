@@ -49,5 +49,5 @@ While `log4j.properties` file is rather simple and straightforward configuration
 
 | Property      | Description |
 | :-------------| :-----|
-| bulk.operation.size      | <sup>User name used to connect to Cassandra |
-| password  |   <sup>User password used to connect to Cassandra |
+| <sup>**bulk.operation.size**      | <sup>User name used to connect to Cassandra |
+| <sup>**password**  |   <sup>User password used to connect to Cassandra |
