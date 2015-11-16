@@ -116,5 +116,50 @@ The results of load tests execution are provided as `log4j` log files. By defaul
 Here is an example of `cassandra-load-tests.log`:
 
 ```log
-xwxewexwe
+18:57:18,199  INFO [main] - Cassandra load tests execution started
+18:57:28,621  INFO [main] - Running WRITE test
+18:57:28,642  INFO [main] - Starting workers
+18:57:28,645  INFO [main] - Workers started
+18:57:28,647  INFO [main] - Waiting for workers to complete
+19:02:28,743  INFO [main] - WRITE test execution successfully completed.
+19:02:28,744  INFO [main] - 
+-------------------------------------------------
+WRITE test statistics
+Messages: 5012
+Speed: 15 msg/sec
+-------------------------------------------------
+19:02:28,745  INFO [main] - Running READ test
+19:02:28,747  INFO [main] - Starting workers
+19:02:28,748  INFO [main] - Workers started
+19:02:28,750  INFO [main] - Waiting for workers to complete
+19:07:29,022  INFO [main] - READ test execution successfully completed.
+19:07:29,023  INFO [main] - 
+-------------------------------------------------
+READ test statistics
+Messages: 5167
+Speed: 15 msg/sec
+-------------------------------------------------
+19:07:29,024  INFO [main] - Running BULK_READ test
+19:07:29,026  INFO [main] - Starting workers
+19:07:29,027  INFO [main] - Workers started
+19:07:29,027  INFO [main] - Waiting for workers to complete
+19:12:29,321  INFO [main] - BULK_READ test execution successfully completed.
+19:12:29,321  INFO [main] - 
+-------------------------------------------------
+BULK_READ test statistics
+Messages: 478900
+Speed: 1604 msg/sec
+-------------------------------------------------
+19:12:30,656  INFO [main] - Running BULK_WRITE test
+19:12:30,658  INFO [main] - Starting workers
+19:12:30,659  INFO [main] - Workers started
+19:12:30,660  INFO [main] - Waiting for workers to complete
+19:17:30,921  INFO [main] - BULK_WRITE test execution successfully completed.
+19:17:30,922  INFO [main] - 
+-------------------------------------------------
+BULK_WRITE test statistics
+Messages: 470800
+Speed: 1583 msg/sec
+-------------------------------------------------
+19:17:36,018  INFO [main] - Cassandra load tests execution completed
 ```
