@@ -97,4 +97,8 @@ If you want to use your custom key/value classes for load tests you should:
    * **org.apache.ignite.tests.load.PersonIdGenerator** - generates instances of custom Ignite cache key class `org.apache.ignite.tests.pojos.PersonId`
    * **org.apache.ignite.tests.load.PersonIdGenerator** - generates instances of custom Ignite cache value class `org.apache.ignite.tests.pojos.Person`
 
-2. Specify generator for your custom value class in `load.tests.value.generator` property of `tests.properties`
+2. Specify generator for your custom value class in `load.tests.value.generator` property of `tests.properties`. Actually it's the same generator like mentioned above, but instead of key objects it should generate appropriate custom value objects.
+
+3. Specify Cassandra persistence settings for you custom key/value classes, put persistence settings configuration file inside `settings` folder and check that `load.tests.persistence.settings` property of `tests.properties` points to your custom persistence settings configuration.
+
+4. Define Ignite cache configuration so that it will use your custom persistence settings and check that `load.tests.ignite.config` property of `tests.properties` points to your Ignite cache configuration file.
