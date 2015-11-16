@@ -105,3 +105,4 @@ If you want to use your custom key/value classes for load tests you should:
 
 5. Create **jar** file containing you custom key/value classes and corresponding **generator** classes for them and put it inside `lib` directory.
 
+That's all the steps you need to run load tests using your custom classes.
