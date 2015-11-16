@@ -90,4 +90,7 @@ Before running load tests make sure that:
 After that you can easily run load tests just executing appropriate shell script.
 
 # Using custom key/value classes
-If you want to use your custom key/value classes for load tests you should 
+If you want to use your custom key/value classes for load tests you should:
+
+1. Specify generator for your custom key class in `load.tests.key.generator` property of `tests.properties`. The idea of **generator** class is pretty simple - it's responsible for generating instances of particular class and should implement such method `public Object generate(int i)` of `org.apache.ignite.tests.load.Generator` interface. You can also find samle
+2. Specify generator for your custom value class in `load.tests.value.generator` property of `tests.properties`
