@@ -165,7 +165,7 @@ Speed: 1583 msg/sec
 ```
 
 According to the provided log we can see that:
-* Average speed of single `WRITE` operation is ``
-* Average speed of single `READ` operation is ``
-* Average speed of batch `WRITE` operation is ``
-* Average speed of single `` operation is ``
+* Average speed of single `WRITE` operation is `15 msg/sec`
+* Average speed of single `READ` operation is `15 msg/sec`
+* Average speed of `BULK_READ` operation is `1604 msg/sec`
+* Average speed of `BULK_WRITE` operation is `1583 msg/sec`
