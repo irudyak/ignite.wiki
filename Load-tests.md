@@ -47,3 +47,7 @@ Load test settings are specified in two property files inside `settings` folder:
 
 While `log4j.properties` file is rather simple and straightforward configuration of `log4j` logger lets look more deeply inside `tests.properties`:
 
+| Property      | Description |
+| :-------------| :-----|
+| bulk.operation.size      | <sup>User name used to connect to Cassandra |
+| password  |   <sup>User password used to connect to Cassandra |
