@@ -29,15 +29,14 @@ As you just seen there are actually two types of load tests:
 Now lets take a look at load tests scenarios and configuration details.
 
 # Load tests scenarios
-Both `Cassandra` and `Ignite` load tests are using exactly the same scenarios, consisting of such set of steps:
+Both `Cassandra` and `Ignite` load tests scripts are using exactly the same set of tests:
 
-1. Drops Cassandra table previous used for load tests execution.
-2. Execute load test for single **WRITE** operation. Such an operation is performed when you calling `IgniteCache.put` method of your cache.
-3. Execute load test for signle **READ** operation (see more details below). Such an operation is performed when you calling `IgniteCache.get` method of your cache.
-4. Execute load test for **BULK_READ** operation (see more details below). Such an operation is performed when you calling `IgniteCache.getAll` method of your cache.
-5. Drops Cassandra table previous used for load tests execution.
-6. Execute load test for **BULK_WRITE** operation (see more details below). Such an operation is performed when you calling `IgniteCache.putAll` method of your cache.
-7. Drops Cassandra table previous used for load tests execution.
+1. Load test for single **WRITE** operation. Such an operation is performed when you calling `IgniteCache.put` method of your cache.
+2. Load test for signle **READ** operation. Such an operation is performed when you calling `IgniteCache.get` method of your cache.
+3. Load test for **BULK_READ** operation. Such an operation is performed when you calling `IgniteCache.getAll` method of your cache.
+4. Load test for **BULK_WRITE** operation. Such an operation is performed when you calling `IgniteCache.putAll` method of your cache.
+
+All of the specified load tests will be executed sequentially one after another in the provided order.
 
 # Load tests settings
 Load test settings are specified in two property files inside `settings` folder:
@@ -50,4 +49,13 @@ While `log4j.properties` file is rather simple and straightforward configuration
 | Property      | Description |
 | :-------------| :-----|
 | <sup>**bulk.operation.size**      | <sup>Number of elements used for each bulk operation attempt: `IgniteCache.getAll`, `IgniteCache.putAll` |
-| <sup>**password**  |   <sup>User password used to connect to Cassandra |
+| <sup>**load.tests.cache.name**  |   <sup>Ignite cache to be used by load tests |
+| <sup>**load.tests.threads.count**  |   <sup>Number of threads used for each load test |
+| <sup>**load.tests.warmup.period**  |   <sup>Warm up period (in milliseconds) for each load test before starting any measurements |
+| <sup>**load.tests.execution.time**  |   <sup>Whole time for each load test execution (in milliseconds) including warm up period |
+| <sup>**load.tests.requests.latency**  |   <sup>Latency (in milliseconds) between two sequential requests to Cassandra/Ignite |
+| <sup>**load.tests.persistence.settings**  |   <sup>Resource specifying Cassandra persistence settings for load tests |
+| <sup>**load.tests.ignite.config**  |   <sup>Resource specifying Ignite cluster connection settings for load tests |
+| <sup>**load.tests.key.generator**  |   <sup>Key object generator for Ignite cache (see below) |
+| <sup>**load.tests.value.generator**  |   <sup>Value object generator for Ignite cache (see below) |
+
