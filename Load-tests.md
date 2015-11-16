@@ -102,3 +102,6 @@ If you want to use your custom key/value classes for load tests you should:
 3. Specify Cassandra persistence settings for you custom key/value classes, put persistence settings configuration file inside `settings` folder and check that `load.tests.persistence.settings` property of `tests.properties` points to your custom persistence settings configuration.
 
 4. Define Ignite cache configuration so that it will use your custom persistence settings and check that `load.tests.ignite.config` property of `tests.properties` points to your Ignite cache configuration file.
+
+5. Create **jar** file containing you custom key/value classes and corresponding **generator** classes for them and put it inside `lib` directory.
+
