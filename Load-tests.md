@@ -107,7 +107,7 @@ If you want to use your custom key/value classes for load tests you should:
 
 That's all the steps you need to run load tests using your custom classes.
 
-# Load tests execution results
+# Analyzing tests execution results
 The results of load tests execution are provided as `log4j` log files. By default (if you didn't modify `log4j.properties` file) there are two files which shows summary results of tests execution:
 
 1. **cassandra-load-tests.log** - contains summary statistic of Cassandra load tests execution results.
@@ -169,3 +169,5 @@ According to the provided log we can see that:
 * Average speed of single `READ` operation is `15 msg/sec`
 * Average speed of `BULK_READ` operation is `1604 msg/sec`
 * Average speed of `BULK_WRITE` operation is `1583 msg/sec`
+
+Thus to simulate the real load for your cluster you just need to run the same load test simultaneously from multiple client nodes. After that just summarize average speed of each test among all the nodes and it will be the average speed of the `READ/WRITE/BULK_READ/BULK_WRITE` operation which your infrastructure could provide for particular configuration.
