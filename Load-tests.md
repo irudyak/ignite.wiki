@@ -49,6 +49,7 @@ Load test settings are specified property files inside `settings` folder:
 While `log4j.properties` file is rather simple and straightforward configuration of `log4j` logger lets look more deeply inside other configuration files:
 
 **org/apache/ignite/tests/cassandra/connection.properties**
+
 | Property      | Description |
 | :-------------| :-----|
 | <sup>**contact.points**      | <sup>Comma separated list of Cassandra nodes to use as contact points. Should be is such a format: **server-1[:port], server-2[:port], server-3[:port]** and etc.|
