@@ -49,5 +49,5 @@ While `log4j.properties` file is rather simple and straightforward configuration
 
 | Property      | Description |
 | :-------------| :-----|
-| <sup>**bulk.operation.size**      | <sup>Number of elements used for each bulk operation attempt: `IgniteCache.getAll`, ``IgniteCache.putAll`` |
+| <sup>**bulk.operation.size**      | <sup>Number of elements used for each bulk operation attempt: `IgniteCache.getAll`, `IgniteCache.putAll` |
 | <sup>**password**  |   <sup>User password used to connect to Cassandra |
