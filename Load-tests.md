@@ -170,4 +170,4 @@ According to the provided log we can see that:
 * Average speed of `BULK_READ` operation is `1604 msg/sec`
 * Average speed of `BULK_WRITE` operation is `1583 msg/sec`
 
-Thus to simulate the real load for your cluster you just need to run the same load test simultaneously from multiple client nodes. After that just summarize average speed of each test among all the nodes and it will be the average speed of the `READ/WRITE/BULK_READ/BULK_WRITE` operation which your infrastructure could provide for particular configuration.
+Thus to simulate the real load for your cluster you just need to run the same load test simultaneously from multiple client nodes. After that just summarize average speed of each test among all the nodes and it will be the average speed of the `READ/WRITE/BULK_READ/BULK_WRITE` operation which your current configuration could handle.
