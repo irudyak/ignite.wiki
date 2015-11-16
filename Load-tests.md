@@ -44,3 +44,6 @@ Load test settings are specified in two property files inside `settings` folder:
 
 1. **log4j.properties** - specifies logger settings for load tests.
 2. **tests.properties** - specifies load tests execution settings (see below).
+
+While `log4j.properties` file is rather simple and straightforward configuration of `log4j` logger lets look more deeply inside `tests.properties`:
+
