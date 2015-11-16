@@ -78,3 +78,4 @@ While `log4j.properties` file is rather simple and straightforward configuration
 | <sup>**load.tests.key.generator**  |   <sup>Key object generator for Ignite cache (see below) |
 | <sup>**load.tests.value.generator**  |   <sup>Value object generator for Ignite cache (see below) |
 
+# Load tests execution
