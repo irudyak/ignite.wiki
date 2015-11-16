@@ -44,7 +44,7 @@ Load test settings are specified property files inside `settings` folder:
 1. **log4j.properties** - specifies logger settings for load tests.
 2. **org/apache/ignite/tests/cassandra/connection.properties** - specifies contact points to use for Cassandra connection (see details below).
 3. **org/apache/ignite/tests/cassandra/credentials.properties** - specifies credentials to use for Cassandra connection (see details below).
-4. **tests.properties** - specifies load tests execution settings (see below).
+4. **tests.properties** - specifies load tests execution settings (see details below).
 
 While `log4j.properties` file is rather simple and straightforward configuration of `log4j` logger lets look more deeply inside other configuration files:
 
