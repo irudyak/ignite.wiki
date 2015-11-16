@@ -54,6 +54,16 @@ While `log4j.properties` file is rather simple and straightforward configuration
 | :-------------| :-----|
 | <sup>**contact.points**      | <sup>Comma separated list of Cassandra nodes to use as contact points. Should be is such a format: **server-1[:port], server-2[:port], server-3[:port]** and etc.|
 
+**org/apache/ignite/tests/cassandra/credentials.properties**
+
+| Property      | Description |
+| :-------------| :-----|
+| <sup>**admin.user**      | <sup>Admin user name to connect to Cassandra|
+| <sup>**admin.password**      | <sup>Admin user password to connect to Cassandra|
+| <sup>**regular.user**      | <sup>Regular user name to connect to Cassandra|
+| <sup>**regular.password**      | <sup>Regular user password to connect to Cassandra|
+
+**tests.properties**
 
 | Property      | Description |
 | :-------------| :-----|
