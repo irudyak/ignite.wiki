@@ -39,12 +39,19 @@ Both `Cassandra` and `Ignite` load tests scripts are using exactly the same set 
 All of the specified load tests will be executed sequentially one after another in the provided order.
 
 # Load tests settings
-Load test settings are specified in two property files inside `settings` folder:
+Load test settings are specified property files inside `settings` folder:
 
 1. **log4j.properties** - specifies logger settings for load tests.
-2. **tests.properties** - specifies load tests execution settings (see below).
+2. **org/apache/ignite/tests/cassandra/connection.properties** - specifies contact points to use for Cassandra connection (see details below).
+3. **org/apache/ignite/tests/cassandra/credentials.properties** - specifies credentials to use for Cassandra connection (see details below).
+4. **tests.properties** - specifies load tests execution settings (see below).
 
-While `log4j.properties` file is rather simple and straightforward configuration of `log4j` logger lets look more deeply inside `tests.properties`:
+While `log4j.properties` file is rather simple and straightforward configuration of `log4j` logger lets look more deeply inside `org/apache/ignite/tests/cassandra/connection.properties`:
+
+| Property      | Description |
+| :-------------| :-----|
+| <sup>**contact.points**      | <sup>Comma separated list of Cassandra nodes to use as contact points. Should be is such a format: **server-1[:port], server-2[:port], server-3[:port] and etc.** |
+
 
 | Property      | Description |
 | :-------------| :-----|
