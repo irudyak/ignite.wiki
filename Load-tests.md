@@ -163,3 +163,9 @@ Speed: 1583 msg/sec
 -------------------------------------------------
 19:17:36,018  INFO [main] - Cassandra load tests execution completed
 ```
+
+According to the provided log we can see that:
+* Average speed of single `WRITE` operation is ``
+* Average speed of single `READ` operation is ``
+* Average speed of batch `WRITE` operation is ``
+* Average speed of single `` operation is ``
