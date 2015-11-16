@@ -39,3 +39,8 @@ Both `Cassandra` and `Ignite` load tests are using exactly the same scenarios, c
 6. Execute load test for **BULK_WRITE** operation (see more details below). Such an operation is performed when you calling `IgniteCache.putAll` method of your cache.
 7. Drops Cassandra table previous used for load tests execution.
 
+# Load tests settings
+Load test settings are specified in two property files inside `settings` folder:
+
+1. **log4j.properties** - specifies logger settings for load tests.
+2. **tests.properties** - specifies load tests execution settings (see below).
