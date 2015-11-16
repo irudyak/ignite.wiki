@@ -241,9 +241,9 @@ Root container for persistence settings configuration.
 
 | **Attribute**      | **Required**      | **Description**          |
 | :-------------| :-------------| :----------------|
-| keyspace      | yes | <sup>Keyspace for Cassandra tables which should be used to store key/value pairs. If keyspace doesn't exist it will be created (if specified Cassandra account has appropriate permissions). |
-| table  | yes | <sup>Cassandra tables which should be used to store key/value pairs. If table doesn't exist it will be created (if specified Cassandra account has appropriate permissions).|
-| ttl | no | <sup>Expiration period for the table rows (in seconds). Use this [link](http://docs.datastax.com/en/cql/3.1/cql/cql_using/use_expire_c.html) to read more about Cassandra ttl.|
+| <sup>**keyspace**      | <sup>yes | <sup>Keyspace for Cassandra tables which should be used to store key/value pairs. If keyspace doesn't exist it will be created (if specified Cassandra account has appropriate permissions). |
+| <sup>**table**  | <sup>yes | <sup>Cassandra tables which should be used to store key/value pairs. If table doesn't exist it will be created (if specified Cassandra account has appropriate permissions).|
+| <sup>**ttl** | <sup>no | <sup>Expiration period for the table rows (in seconds). Use this [link](http://docs.datastax.com/en/cql/3.1/cql/cql_using/use_expire_c.html) to read more about Cassandra ttl.|
 
 In the next chapters you'll find what child elements could be placed inside persistence settings container.
 
@@ -271,18 +271,18 @@ Persistent settings for **Ignite cache** keys. These settings specify how key ob
 
 | **Attribute**      | **Required**      | **Description**          |
 | :-------------| :-------------| :----------------|
-| class      | yes | <sup>Java class name for Ignite cache keys. |
-| strategy  | yes | <sup>Specifies one of three possible persistent strategies (see below) which controls how object should be persisted/loaded to/from Cassandra table.|
-| serializer | no | <sup>Serializer class for BLOB strategy (see below for available implementations). Shouldn't be used for PRIMITIVE and POJO strategies.|
-| column | no | <sup>Column name for PRIMITIVE and BLOB strategies where to store key. If not specified, column having 'key' name will be used. Attribute shouldn't be specified for POJO strategy.|
+| <sup>**class**      | <sup>yes | <sup>Java class name for Ignite cache keys. |
+| <sup>**strategy**  | <sup>yes | <sup>Specifies one of three possible persistent strategies (see below) which controls how object should be persisted/loaded to/from Cassandra table.|
+| <sup>**serializer** | <sup>no | <sup>Serializer class for BLOB strategy (see below for available implementations). Shouldn't be used for PRIMITIVE and POJO strategies.|
+| <sup>**column** | <sup>no | <sup>Column name for PRIMITIVE and BLOB strategies where to store key. If not specified, column having 'key' name will be used. Attribute shouldn't be specified for POJO strategy.|
 
 Persistence strategies
 
 | **Name**      | **Description**      |
 | :-------------| :-------------|
-| PRIMITIVE     | <sup>Stores object as is, by mapping it to Cassandra table column with corresponding type. Should be used only for simple java types (int, long, String, double, Date) which could be directly mapped to corresponding Cassadra types. Use this [link](http://docs.datastax.com/en/developer/java-driver/2.0/java-driver/reference/javaClass2Cql3Datatypes_r.html) to figure out Java to Cassandra types mapping. |
-| BLOB     | <sup>Stores object as BLOB, by mapping it to Cassandra table column with blob type. Could be used for any java object. Conversion of java object to BLOB is handled by "serializer" which could be specified in serializer attribute of **keyPersistence** container. |
-| POJO     | <sup>Stores each field of an object as a column having corresponding type in Cassandra table. Provides ability to utilize Cassandra secondary indexes for object fields. Could be used only for POJO objects following Java Beans convention and having their fields of [simple java type which could be directly mapped to corresponding Cassandra types](http://docs.datastax.com/en/developer/java-driver/1.0/java-driver/reference/javaClass2Cql3Datatypes_r.html).|
+| <sup>**PRIMITIVE**     | <sup>Stores object as is, by mapping it to Cassandra table column with corresponding type. Should be used only for simple java types (int, long, String, double, Date) which could be directly mapped to corresponding Cassadra types. Use this [link](http://docs.datastax.com/en/developer/java-driver/2.0/java-driver/reference/javaClass2Cql3Datatypes_r.html) to figure out Java to Cassandra types mapping. |
+| <sup>**BLOB**     | <sup>Stores object as BLOB, by mapping it to Cassandra table column with blob type. Could be used for any java object. Conversion of java object to BLOB is handled by "serializer" which could be specified in serializer attribute of **keyPersistence** container. |
+| <sup>**POJO**     | <sup>Stores each field of an object as a column having corresponding type in Cassandra table. Provides ability to utilize Cassandra secondary indexes for object fields. Could be used only for POJO objects following Java Beans convention and having their fields of [simple java type which could be directly mapped to corresponding Cassandra types](http://docs.datastax.com/en/developer/java-driver/1.0/java-driver/reference/javaClass2Cql3Datatypes_r.html).|
 
 Available serializer implementations
 
@@ -316,8 +316,8 @@ Mapping are specified by using `<field>` tag having such attributes:
 
 | **Attribute**      | **Required**      | **Description**          |
 | :-------------| :-------------| :----------------|
-| name      | yes | <sup>POJO object field name. |
-| column  | no | <sup>Cassandra table column name. If not specified lowercase POJO field name will be used.|
+| <sup>**name**      | <sup>yes | <sup>POJO object field name. |
+| <sup>**column**  | <sup>no | <sup>Cassandra table column name. If not specified lowercase POJO field name will be used.|
 
 #### clusterKey
 
@@ -329,9 +329,9 @@ Mapping are specified by using `<field>` tag having such attributes:
 
 | **Attribute**      | **Required**      | **Description**          |
 | :-------------| :-------------| :----------------|
-| name      | yes | <sup>POJO object field name. |
-| column  | no | <sup>Cassandra table column name. If not specified lowercase POJO field name will be used.|
-| sort      | no | <sup>Specifies sort order for the field (**asc** or **desc**). |
+| <sup>**name**      | <sup>yes | <sup>POJO object field name. |
+| <sup>**column**  | <sup>no | <sup>Cassandra table column name. If not specified lowercase POJO field name will be used.|
+| <sup>**sort**      | <sup>no | <sup>Specifies sort order for the field (**asc** or **desc**). |
 
 ### valuePersistence
 
@@ -341,18 +341,18 @@ Persistent settings for **Ignite cache** values. These settings specify how valu
 
 | **Attribute**      | **Required**      | **Description**          |
 | :-------------| :-------------| :----------------|
-| class      | yes | <sup>Java class name for Ignite cache values. |
-| strategy  | yes | <sup>Specifies one of three possible persistent strategies (see below) which controls how object should be persisted/loaded to/from Cassandra table.|
-| serializer | no | <sup>Serializer class for BLOB strategy (see below for available implementations). Shouldn't be used for PRIMITIVE and POJO strategies.|
-| column | no | <sup>Column name for PRIMITIVE and BLOB strategies where to store value. If not specified, column having 'value' name will be used. Attribute shouldn't be specified for POJO strategy.|
+| <sup>**class**      | <sup>yes | <sup>Java class name for Ignite cache values. |
+| <sup>**strategy**  | <sup>yes | <sup>Specifies one of three possible persistent strategies (see below) which controls how object should be persisted/loaded to/from Cassandra table.|
+| <sup>**serializer** | <sup>no | <sup>Serializer class for BLOB strategy (see below for available implementations). Shouldn't be used for PRIMITIVE and POJO strategies.|
+| <sup>**column** | <sup>no | <sup>Column name for PRIMITIVE and BLOB strategies where to store value. If not specified, column having 'value' name will be used. Attribute shouldn't be specified for POJO strategy.|
 
 Persistence strategies
 
 | **Name**      | **Description**      |
 | :-------------| :-------------|
-| PRIMITIVE     | <sup>Stores object as is, by mapping it to Cassandra table column with corresponding type. Should be used only for simple java types (int, long, String, double, Date) which could be directly mapped to corresponding Cassadra types. Use this [link](http://docs.datastax.com/en/developer/java-driver/2.0/java-driver/reference/javaClass2Cql3Datatypes_r.html) to figure out Java to Cassandra types mapping. |
-| BLOB     | <sup>Stores object as BLOB, by mapping it to Cassandra table column with blob type. Could be used for any java object. Conversion of java object to BLOB is handled by "serializer" which could be specified in serializer attribute of **keyPersistence** container. |
-| POJO     | <sup>Stores each field of an object as a column having corresponding type in Cassandra table. Provides ability to utilize Cassandra secondary indexes for object fields. Could be used only for POJO objects following Java Beans convention and having their fields of [simple java type which could be directly mapped to corresponding Cassandra types](http://docs.datastax.com/en/developer/java-driver/1.0/java-driver/reference/javaClass2Cql3Datatypes_r.html).|
+| <sup>**PRIMITIVE**     | <sup>Stores object as is, by mapping it to Cassandra table column with corresponding type. Should be used only for simple java types (int, long, String, double, Date) which could be directly mapped to corresponding Cassadra types. Use this [link](http://docs.datastax.com/en/developer/java-driver/2.0/java-driver/reference/javaClass2Cql3Datatypes_r.html) to figure out Java to Cassandra types mapping. |
+| <sup>**BLOB**     | <sup>Stores object as BLOB, by mapping it to Cassandra table column with blob type. Could be used for any java object. Conversion of java object to BLOB is handled by "serializer" which could be specified in serializer attribute of **keyPersistence** container. |
+| <sup>**POJO**     | <sup>Stores each field of an object as a column having corresponding type in Cassandra table. Provides ability to utilize Cassandra secondary indexes for object fields. Could be used only for POJO objects following Java Beans convention and having their fields of [simple java type which could be directly mapped to corresponding Cassandra types](http://docs.datastax.com/en/developer/java-driver/1.0/java-driver/reference/javaClass2Cql3Datatypes_r.html).|
 
 Available serializer implementations
 
@@ -376,9 +376,9 @@ If you selected the second option from the list above, you have to use `<field>`
 
 | **Attribute**      | **Required**      | **Description**          |
 | :-------------| :-------------| :----------------|
-| name      | yes | <sup>POJO object field name. |
-| column  | no | <sup>Cassandra table column name. If not specified lowercase POJO field name will be used.|
-| static  | no | <sup>Boolean flag which specifies that column is static withing a given partition.|
-| index  | no | <sup>Boolean flag specifying that secondary index should be created for the field.|
-| indexClass  | no | <sup>Custom index java class name, in case you want to use custom index.|
-| indexOptions  | no | <sup>Custom index options.|
+| <sup>**name**      | <sup>yes | <sup>POJO object field name. |
+| <sup>**column**  | <sup>no | <sup>Cassandra table column name. If not specified lowercase POJO field name will be used.|
+| <sup>**static**  | <sup>no | <sup>Boolean flag which specifies that column is static withing a given partition.|
+| <sup>**index**  | <sup>no | <sup>Boolean flag specifying that secondary index should be created for the field.|
+| <sup>**indexClass**  | <sup>no | <sup>Custom index java class name, in case you want to use custom index.|
+| <sup>**indexOptions**  | <sup>no | <sup>Custom index options.|
