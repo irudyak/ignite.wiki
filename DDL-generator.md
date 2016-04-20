@@ -57,5 +57,5 @@ with comment = 'A most excellent and useful table' AND read_repair_chance = 0.2 
 
 Just don't forget to set **CLASSPATH** environment variable correctly:
 
-1. Include jar file for Ignite Cassandra module.
+1. Include jar file for Ignite Cassandra module (`ignite-cassandra-<version-number>.jar`) in your CLASSPATH.
 2. If you are using **POJO** persistence strategy for some of your custom java classes you need to include jars with these classes in your CLASSPATH as well.
