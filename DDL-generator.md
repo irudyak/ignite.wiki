@@ -6,11 +6,13 @@ You just need to build XML configuration document ([persistence descriptor](http
 **IN THE CONNECTION SETTINGS FOR CASSANDRA, YOU SHOULD SPECIFY USER HAVING ENOUGH PERMISSIONS TO CREATE KEYSPACES/TABLES**
 ***
 
-However, for some of the deployments it's not possible - because of the very strict security policy. Thus the only solution in a such situation is to provide DDL scripts for DevOps team to create all the necessary Cassandra keyspaces/tables in advance. That's the exact use-case for DDL generator utility - it generates DDLs from [persistence descriptors](https://github.com/irudyak/ignite/wiki/Base-concepts#persistence)
+However, for some of the deployments it's not possible - because of the very strict security policy. Thus the only solution in a such situation is to provide DDL scripts for DevOps team to create all the necessary Cassandra keyspaces/tables in advance. 
+
+That's the exact use-case for DDL generator utility - it generates DDLs from [persistence descriptors](https://github.com/irudyak/ignite/wiki/Base-concepts#persistence)
 
 Syntax sample:
 
-`java org.apache.ignite.cache.store.cassandra.utils.DDLGenerator <descriptor-1.xml> <descriptor-2.xml> ...`
+`java org.apache.ignite.cache.store.cassandra.utils.DDLGenerator /opt/dev/ignite/persistence-settings-1.xml /opt/dev/ignite/persistence-settings-2.xml`
 
 Output sample:
 
