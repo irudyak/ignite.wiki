@@ -15,6 +15,7 @@ It functions pretty much the same way like [CacheJdbcBlobStore](https://apacheig
 # Index
 
 * [Base concepts](https://github.com/irudyak/ignite/wiki/Base-concepts) - base concepts and how to configure Ignite Cache to be persisted/loaded to/from Cassandra database
+* [DDL generator](https://github.com/irudyak/ignite/wiki/DDL-generator) - command line utility to generate DDLs for Cassandra keyspaces/tables from xml files specifying persistence settings ([persistence descriptor](https://github.com/irudyak/ignite/wiki/Base-concepts#persistence)) 
 * [Examples](https://github.com/irudyak/ignite/wiki/Examples) - configuration examples
 * [Load tests](https://github.com/irudyak/ignite/wiki/Load-tests) - explains how to run load test (provided with the module source code) for your custom classes to measure performance and identify appropriate infrastructure to handle your load
 * [Unit tests](https://github.com/irudyak/ignite/wiki/Unit-tests) - brief description of unit tests (provided with the module source code)
