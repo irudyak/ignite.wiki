@@ -74,7 +74,9 @@ All infrastructure deployment settings are specified in the shell scripts inside
   * **logs-collector.sh** - shell script for logs collector daemon, which is responsible for collecting logs from all EC2 instances and uploading them to S3. **Don't modify this file**.
 
 # Configuration details
-  
-  
- 
 
+Lets now look at how to configure framework to deploy your custom infrastructure in Amazon:
+
+1. First of all you should build Ignite from the source code. As a result you'll have two artifacts:
+  * **Ignite package** - which represents zip archive and could be found in the `target/bin` directory inside source code root directory
+  * **Tests package** - which represent zip archive naming like `ignite-cassandra-tests-<version>.zip` and could be found in the `modules/cassandra/target` directory inside source code root directory
