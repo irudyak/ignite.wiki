@@ -10,6 +10,8 @@ Cassandra module load tests are provided as a part of tests source code of the m
 
 After building Ignite distribution from the source code you will be able to find `target/tests-package` directory inside Cassandra module directory. This directory contains ready to use load tests application for Ignite Cassandra module and has such structure:
 
+* **bootstrap** - directory containing bootstrap scripts for [AWS infrastructure deployment](https://github.com/irudyak/ignite/wiki/AWS-infrastructure-deployment) framework
+
 * **lib** - directory containing all the required **jars** to communicate with Ignite and Cassandra. If you are going to run load tests for your custom key/value classes, you should create a separate **jar** for them and put it inside this directory (see more details in the next chapters).
 
 * **settings** - directory containing load tests configuration settings like Cassandra and Ignite connection details, persistent settings and so on (see more details in the next chapters).
