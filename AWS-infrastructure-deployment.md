@@ -3,4 +3,4 @@ AWS infrastructure deployment framework simplifies deployment of `Cassandra/Igni
 1. Creation and bootstrapping of required amount of EC2 instances for `Ignite/Cassandra/Tests` clusters
 2. Run load tests and wait for their completion
 3. Collect all the load tests statistics from each EC2 instance and produce summary report
-4. Provides Ganglia monitoring for your `Ignite/Cassandra/Tests` clusters
+4. Provides Ganglia monitoring for your `Ignite/Cassandra/Tests` clusters, thus you can see how your clusters look like under high load  :-)
