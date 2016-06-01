@@ -78,5 +78,8 @@ All infrastructure deployment settings are specified in the shell scripts inside
 Lets now look at how to configure framework to deploy your custom infrastructure in Amazon:
 
 1. First of all you should build Ignite from the source code. As a result you'll have two artifacts:
-  * **Ignite package** - which represents zip archive and could be found in the `target/bin` directory inside source code root directory
-  * **Tests package** - which represent zip archive naming like `ignite-cassandra-tests-<version>.zip` and could be found in the `modules/cassandra/target` directory inside source code root directory
+  * **Ignite package** - which represents zip archive and could be found in the `target/bin` directory inside source code root directory.
+  * **Tests package** - which represent zip archive naming like `ignite-cassandra-tests-<version>.zip` and could be found in the `modules/cassandra/target` directory inside source code root directory.
+2. You should have some folder on S3 which will be used as a root for framework system data.
+3. Inside this folder create another folder (name doesn't important) where you will upload your **Ignite package** and **Tests package** with your custom environment settings(see next steps).
+4. Inside **Tests package** update shell scripts specified below, by setting only **TESTS_PACKAGE_DONLOAD_URL** environment variable pointing to the S3 location where you are going to upload **Tests package** (should be a file on S3 inside the folder which you created on step 3)
