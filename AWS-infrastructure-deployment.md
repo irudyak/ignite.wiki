@@ -25,4 +25,6 @@ All the details of the Amazon infrastructure deployment are configured by script
 Now lets take a look at the `bootstrap` directory in more details.
 
 # Framework settings
-All the infrastructure deployment settings are specified in shell scripts inside `bootstrap` directory of the tests package. The directory itself has such structure:
+All infrastructure deployment settings are specified in the shell scripts inside `bootstrap` directory of the tests package. The directory itself has such a structure:
+* **aws** - root directory for AWS bootstrap shell scripts
+  * **aaa**
