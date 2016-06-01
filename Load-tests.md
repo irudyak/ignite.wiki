@@ -40,9 +40,9 @@ Now lets take a look at load tests scenarios and configuration details.
 Both `Cassandra` and `Ignite` load tests scripts are using exactly the same set of tests:
 
 1. Load test for single **WRITE** operation. Such an operation is performed when you calling `IgniteCache.put` method of your cache.
-2. Load test for signle **READ** operation. Such an operation is performed when you calling `IgniteCache.get` method of your cache.
-3. Load test for **BULK_READ** operation. Such an operation is performed when you calling `IgniteCache.getAll` method of your cache.
-4. Load test for **BULK_WRITE** operation. Such an operation is performed when you calling `IgniteCache.putAll` method of your cache.
+2. Load test for **BULK_WRITE** operation. Such an operation is performed when you calling `IgniteCache.putAll` method of your cache.
+3. Load test for signle **READ** operation. Such an operation is performed when you calling `IgniteCache.get` method of your cache.
+4. Load test for **BULK_READ** operation. Such an operation is performed when you calling `IgniteCache.getAll` method of your cache.
 
 All of the specified load tests will be executed sequentially one after another in the provided order.
 
@@ -79,7 +79,7 @@ While `log4j.properties` file is rather simple and straightforward configuration
 | <sup>**load.tests.cache.name**  |   <sup>Ignite cache to be used by load tests |
 | <sup>**load.tests.threads.count**  |   <sup>Number of threads used for each load test |
 | <sup>**load.tests.warmup.period**  |   <sup>Warm up period (in milliseconds) for each load test before starting any measurements |
-| <sup>**load.tests.execution.time**  |   <sup>Whole time for each load test execution (in milliseconds) including warm up period |
+| <sup>**load.tests.execution.time**  |   <sup>Time for each load test execution excluding warm up period (in milliseconds) |
 | <sup>**load.tests.requests.latency**  |   <sup>Latency (in milliseconds) between two sequential requests to Cassandra/Ignite |
 | <sup>**load.tests.persistence.settings**  |   <sup>Resource specifying Cassandra persistence settings for load tests |
 | <sup>**load.tests.ignite.config**  |   <sup>Resource specifying Ignite cluster connection settings for load tests |
