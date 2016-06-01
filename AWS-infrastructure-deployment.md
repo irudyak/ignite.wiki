@@ -45,7 +45,7 @@ All infrastructure deployment settings are specified in the shell scripts inside
 	 * **ignite-cassandra-client-template.xml** - Ignite client Spring context configuration. You can modify it according to your custom use-case, but be careful cause incorrect modifications could prevent Ignite client to connect to server.
 	 * **tests-bootstrap.sh** - bootstrap script for EC2 nodes of Tests cluster. You should only modify **TESTS_PACKAGE_DONLOAD_URL** environment variable (see next chapters).
 	 * **tests-manager.sh** - tests manager daemon script. **Don't modify this file**.
-	 * **tests-report.sh** - shell script to generate tests summary report. **Don't modify this file**.     
+	 * **tests-report.sh** - shell script which is responsible for collecting tests statistic from all EC2 instances, generating summary report and uploading it to S3. **Don't modify this file**.     
   * **common.sh** - shell script defining common functions to reuse. **Don't modify this file**.
   * **env.sh** - shell scripts defining environment variables for the infrastructure. This is the main script to specify settings for AWS infrastructure which should be created (see next chapters).
   * **logs-collector.sh** - shell script for logs collector daemon, which is responsible for collecting logs from all EC2 instances and uploading them to S3. **Don't modify this file**.
