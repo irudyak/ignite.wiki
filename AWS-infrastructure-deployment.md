@@ -33,6 +33,9 @@ All infrastructure deployment settings are specified in the shell scripts inside
 	 * **cassandra-start.sh** - shell script used by the framework to start Cassandra cluster. **Don't modify this file**.
 	 * **cassandra-template.yaml** - Cassandra YAML configuration file. You can modify it according to your custom use-case, but be careful cause incorrect modifications could prevent Cassandra daemon to start correctly.
   * **ganglia** - root directory for shell scripts to spin up [Ganglia](http://ganglia.info/) monitoring system.
+	 * **agent-bootstrap.sh** - Ganglia agent bootstrap script. **Don't modify this file**.
+	 * **agent-start.sh** - Ganglia agent start script. **Don't modify this file**.
+	 * **master-bootstrap.sh** - Ganglia master bootstrap script. You should only modify **TESTS_PACKAGE_DONLOAD_URL** environment variable (see next chapters). 
   * **ignite** - root directory for shell scripts to spin up Ignite cluster.
   * **tests** - root directory for shell scripts to spin up Tests cluster.
   * **common.sh** - shell script defining common functions to reuse. **Don't modify this file**.
