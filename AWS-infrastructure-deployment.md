@@ -28,7 +28,11 @@ Now lets take a look at the `bootstrap` directory in more details.
 All infrastructure deployment settings are specified in the shell scripts inside `bootstrap` directory of the tests package. The directory itself has such a structure:
 * **aws** - root directory for AWS bootstrap shell scripts.
   * **cassandra** - root directory for shell scripts to spin up Cassandra cluster.
-     * **cassandra-bootstrap.sh**
+     * **cassandra-bootstrap.sh** - bootstrap script for EC2 nodes of Cassandra cluster. You should only modify **TESTS_PACKAGE_DONLOAD_URL** environment variable (see next chapters).
+     * **cassandra-env.sh** - Cassandra daemon environment configuration script. You can modify it according to your custom use-case, but be careful cause incorrect modifications could prevent Cassandra daemon to start correctly.
+	 * **cassandra-start.sh** - shell script used by the framework to start Cassandra cluster. **Don't modify this file**.
+	 * **cassandra-template.yaml** - Cassandra YAML configuration file. You can modify it according to your custom use-case
+	 
   * **ganglia** - root directory for shell scripts to spin up [Ganglia](http://ganglia.info/) monitoring system.
   * **ignite** - root directory for shell scripts to spin up Ignite cluster.
   * **tests** - root directory for shell scripts to spin up Tests cluster.
