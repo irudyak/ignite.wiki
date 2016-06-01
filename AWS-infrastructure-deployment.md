@@ -5,7 +5,7 @@ AWS infrastructure deployment framework simplifies deployment of `Cassandra/Igni
 3. Collect all the load tests statistics from each EC2 instance and produce summary report
 4. Provides [Ganglia](http://ganglia.info/) monitoring for your `Ignite/Cassandra/Tests` clusters, thus you can see how your clusters look like under high load  :-)
 
-# Framework concepts  
+# Concepts  
 Lets now dive deeper in the configuration details and the whole idea of the framework step by step:
 
 1. At the high level, you can just think about the framework as a set of bootstrap shell scripts to create  `Ignite/Cassandra/Tests` clusters and `Ganglia` monitoring.
@@ -72,7 +72,7 @@ All infrastructure deployment settings are specified in the shell scripts inside
   * **env.sh** - shell scripts defining environment variables for the infrastructure. This is the main script to specify settings for AWS infrastructure which should be created (see next chapters).
   * **logs-collector.sh** - shell script for logs collector daemon, which is responsible for collecting logs from all EC2 instances and uploading them to S3. **Don't modify this file**.
 
-# Framework configuration
+# Configuration details
   
   
  
