@@ -37,6 +37,10 @@ All infrastructure deployment settings are specified in the shell scripts inside
 	 * **agent-start.sh** - Ganglia agent start script. **Don't modify this file**.
 	 * **master-bootstrap.sh** - Ganglia master bootstrap script. You should only modify **TESTS_PACKAGE_DONLOAD_URL** environment variable (see next chapters). 
   * **ignite** - root directory for shell scripts to spin up Ignite cluster.
+	 * **ignite-bootstrap.sh** - bootstrap script for EC2 nodes of Ignite cluster. You should only modify **TESTS_PACKAGE_DONLOAD_URL** environment variable (see next chapters).
+	 * **ignite-cassandra-server-template.xml** - Ignite daemon Spring context configuration. You can modify it according to your custom use-case, but be careful cause incorrect modifications could prevent Ignite daemon to start correctly.
+	 * **ignite-env.sh** - Ignite daemon environment configuration script. You can modify it according to your custom use-case, but be careful cause incorrect modifications could prevent Ignite daemon to start correctly. 
+	 * **ignite-start.sh** - shell script used by the framework to start Ignite cluster. **Don't modify this file**.   
   * **tests** - root directory for shell scripts to spin up Tests cluster.
   * **common.sh** - shell script defining common functions to reuse. **Don't modify this file**.
   * **env.sh** - shell scripts defining environment variables for the infrastructure. This is the main script to specify settings for AWS infrastructure which should be created (see next chapters).
