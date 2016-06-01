@@ -126,7 +126,7 @@ The results of load tests execution are provided as `log4j` log files. By defaul
 1. **cassandra-load-tests.log** - contains summary statistic of Cassandra load tests execution results (if you run `cassandra-load-tests.sh` or `cassandra-load-tests.bat` shell script).
 2. **ignite-load-tests.log** - contains summary statistic of Ignite load tests execution results (if you run `ignite-load-tests.sh` or `ignite-load-tests.bat` shell script).
 
-Here is an example of `ignite-load-tests.log`:
+Here is an example of `ignite-load-tests.log` (log for Cassandra load tests looks pretty much the same):
 
 ```log
 19:53:37,303  INFO [main] - Ignite load tests execution started
@@ -270,9 +270,9 @@ BULK_READ speed: 12790 msg/sec
 ```
 
 According to the provided log we can see that:
-* Average speed of single `WRITE` operation is `15 msg/sec`
-* Average speed of single `READ` operation is `15 msg/sec`
-* Average speed of `BULK_READ` operation is `1604 msg/sec`
-* Average speed of `BULK_WRITE` operation is `1583 msg/sec`
+* Average speed of single `WRITE` operation is `5597 msg/sec`
+* Average speed of `BULK_READ` operation is `6748 msg/sec`
+* Average speed of single `READ` operation is `6404 msg/sec`
+* Average speed of `BULK_WRITE` operation is `12790 msg/sec`
 
 Thus to simulate the real load for your cluster you just need to run the same load test simultaneously from multiple client nodes. After that just summarize average speed of each test among all the nodes and it will be the average speed of the `READ/WRITE/BULK_READ/BULK_WRITE` operation which your current configuration could handle.
