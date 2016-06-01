@@ -52,6 +52,6 @@ All infrastructure deployment settings are specified in the shell scripts inside
 
 Lets now dive deeper in the configuration details and the whole idea of the framework step by step:
 
-1. At the high level you can just think about the framework as a set of bootstrap shell scripts (for `Ignite/Cassandra/Tests` clusters and `Ganglia` monitoring).
-2. To spin up a cluster (`Ignite/Cassandra/Tests` or `Ganglia`) you can just use [EC2 instance launch wizard](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/launching-instance.html) or [Spot instances launch wizard](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-requests.html) where you should specify appropriate number of instances for your cluster and bootstrap script in the `User Data` section. As another option you can just use AWS CLI where you can specify number of EC2 instances and bootstrap script as 'User Data' section. 
+1. At the high level you can just think about the framework as a set of bootstrap shell scripts to create  `Ignite/Cassandra/Tests` clusters and `Ganglia` monitoring.
+2. To spin up `Ignite/Cassandra/Tests` cluster or `Ganglia` you can just use [EC2 instance launch wizard](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/launching-instance.html) or [Spot instances launch wizard](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-requests.html) where you should specify appropriate number of instances for your cluster and bootstrap script in the `User Data` section. As another option you can just use AWS CLI where you can specify number of EC2 instances and bootstrap script as 'User Data' section. 
 
