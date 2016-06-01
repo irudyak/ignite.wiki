@@ -28,6 +28,7 @@ Now lets take a look at the `bootstrap` directory in more details.
 All infrastructure deployment settings are specified in the shell scripts inside `bootstrap` directory of the tests package. The directory itself has such a structure:
 * **aws** - root directory for AWS bootstrap shell scripts.
   * **cassandra** - root directory for shell scripts to spin up Cassandra cluster.
+     * **cassandra-bootstrap.sh**
   * **ganglia** - root directory for shell scripts to spin up [Ganglia](http://ganglia.info/) monitoring system.
   * **ignite** - root directory for shell scripts to spin up Ignite cluster.
   * **tests** - root directory for shell scripts to spin up Tests cluster.
