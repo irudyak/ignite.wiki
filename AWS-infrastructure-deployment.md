@@ -50,7 +50,7 @@ All infrastructure deployment settings are specified in the shell scripts inside
   * **env.sh** - shell scripts defining environment variables for the infrastructure. This is the main script to specify settings for AWS infrastructure which should be created (see next chapters).
   * **logs-collector.sh** - shell script for logs collector daemon, which is responsible for collecting logs from all EC2 instances and uploading them to S3. **Don't modify this file**.
 
-# Framework configuration  
+# Framework concepts  
 Lets now dive deeper in the configuration details and the whole idea of the framework step by step:
 
 1. At the high level, you can just think about the framework as a set of bootstrap shell scripts to create  `Ignite/Cassandra/Tests` clusters and `Ganglia` monitoring.
