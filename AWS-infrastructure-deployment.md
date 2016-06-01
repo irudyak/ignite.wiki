@@ -31,6 +31,6 @@ All infrastructure deployment settings are specified in the shell scripts inside
   * **ganglia** - root directory for shell scripts to spin up [Ganglia](http://ganglia.info/) monitoring system
   * **ignite** - root directory for shell scripts to spin up Ignite cluster
   * **tests** - root directory for shell scripts to spin up Tests cluster
-  * **common.sh** - shell script defining common functions to reuse. **DON'T MODIFY THIS FILE**
+  * **common.sh** - shell script defining common functions to reuse **Don't modify this**
   * **env.sh** - shell scripts defining environment variables for the infrastructure. This is the main script to specify settings for AWS infrastructure which should be created.
 
