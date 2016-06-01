@@ -126,55 +126,147 @@ The results of load tests execution are provided as `log4j` log files. By defaul
 1. **cassandra-load-tests.log** - contains summary statistic of Cassandra load tests execution results (if you run `cassandra-load-tests.sh` or `cassandra-load-tests.bat` shell script).
 2. **ignite-load-tests.log** - contains summary statistic of Ignite load tests execution results (if you run `ignite-load-tests.sh` or `ignite-load-tests.bat` shell script).
 
-Here is an example of `cassandra-load-tests.log`:
+Here is an example of `ignite-load-tests.log`:
 
 ```log
-18:57:18,199  INFO [main] - Cassandra load tests execution started
-18:57:28,621  INFO [main] - Running WRITE test
-18:57:28,642  INFO [main] - Starting workers
-18:57:28,645  INFO [main] - Workers started
-18:57:28,647  INFO [main] - Waiting for workers to complete
-19:02:28,743  INFO [main] - WRITE test execution successfully completed.
-19:02:28,744  INFO [main] - 
+19:53:37,303  INFO [main] - Ignite load tests execution started
+19:53:37,305  INFO [main] - Running WRITE test
+19:53:37,305  INFO [main] - Setting up load tests driver
+19:53:42,352  INFO [main] - Load tests driver setup successfully completed
+19:53:42,355  INFO [main] - Starting workers
+19:53:42,384  INFO [main] - Workers started
+19:53:42,385  INFO [main] - Waiting for workers to complete
+20:01:42,398  INFO [main] - Worker WRITE-worker-0 successfully completed
+20:01:42,407  INFO [main] - Worker WRITE-worker-1 successfully completed
+20:01:42,452  INFO [main] - Worker WRITE-worker-2 successfully completed
+20:01:42,453  INFO [main] - Worker WRITE-worker-3 successfully completed
+20:01:42,453  INFO [main] - Worker WRITE-worker-4 successfully completed
+20:01:42,453  INFO [main] - Worker WRITE-worker-5 successfully completed
+20:01:42,453  INFO [main] - Worker WRITE-worker-6 successfully completed
+20:01:42,453  INFO [main] - Worker WRITE-worker-7 successfully completed
+20:01:42,453  INFO [main] - Worker WRITE-worker-8 successfully completed
+20:01:42,453  INFO [main] - Worker WRITE-worker-9 successfully completed
+20:01:42,453  INFO [main] - Worker WRITE-worker-10 successfully completed
+20:01:42,453  INFO [main] - Worker WRITE-worker-11 successfully completed
+20:01:42,453  INFO [main] - Worker WRITE-worker-12 successfully completed
+20:01:42,453  INFO [main] - Worker WRITE-worker-13 successfully completed
+20:01:42,453  INFO [main] - Worker WRITE-worker-14 successfully completed
+20:01:42,453  INFO [main] - Worker WRITE-worker-15 successfully completed
+20:01:42,454  INFO [main] - Worker WRITE-worker-16 successfully completed
+20:01:42,454  INFO [main] - Worker WRITE-worker-17 successfully completed
+20:01:42,639  INFO [main] - Worker WRITE-worker-18 successfully completed
+20:01:42,639  INFO [main] - Worker WRITE-worker-19 successfully completed
+20:01:42,639  INFO [main] - WRITE test execution successfully completed.
+20:01:42,639  INFO [main] - 
 -------------------------------------------------
 WRITE test statistics
-Messages: 5012
-Speed: 15 msg/sec
+WRITE messages: 1681780
+WRITE errors: 0, 0.00%
+WRITE speed: 5597 msg/sec
 -------------------------------------------------
-19:02:28,745  INFO [main] - Running READ test
-19:02:28,747  INFO [main] - Starting workers
-19:02:28,748  INFO [main] - Workers started
-19:02:28,750  INFO [main] - Waiting for workers to complete
-19:07:29,022  INFO [main] - READ test execution successfully completed.
-19:07:29,023  INFO [main] - 
--------------------------------------------------
-READ test statistics
-Messages: 5167
-Speed: 15 msg/sec
--------------------------------------------------
-19:07:29,024  INFO [main] - Running BULK_READ test
-19:07:29,026  INFO [main] - Starting workers
-19:07:29,027  INFO [main] - Workers started
-19:07:29,027  INFO [main] - Waiting for workers to complete
-19:12:29,321  INFO [main] - BULK_READ test execution successfully completed.
-19:12:29,321  INFO [main] - 
--------------------------------------------------
-BULK_READ test statistics
-Messages: 478900
-Speed: 1604 msg/sec
--------------------------------------------------
-19:12:30,656  INFO [main] - Running BULK_WRITE test
-19:12:30,658  INFO [main] - Starting workers
-19:12:30,659  INFO [main] - Workers started
-19:12:30,660  INFO [main] - Waiting for workers to complete
-19:17:30,921  INFO [main] - BULK_WRITE test execution successfully completed.
-19:17:30,922  INFO [main] - 
+20:01:42,695  INFO [main] - Running BULK_WRITE test
+20:01:42,695  INFO [main] - Setting up load tests driver
+20:01:45,074  INFO [main] - Load tests driver setup successfully completed
+20:01:45,074  INFO [main] - Starting workers
+20:01:45,093  INFO [main] - Workers started
+20:01:45,094  INFO [main] - Waiting for workers to complete
+20:09:45,084  INFO [main] - Worker BULK_WRITE-worker-0 successfully completed
+20:09:45,105  INFO [main] - Worker BULK_WRITE-worker-1 successfully completed
+20:09:45,105  INFO [main] - Worker BULK_WRITE-worker-2 successfully completed
+20:09:45,105  INFO [main] - Worker BULK_WRITE-worker-3 successfully completed
+20:09:45,105  INFO [main] - Worker BULK_WRITE-worker-4 successfully completed
+20:09:45,105  INFO [main] - Worker BULK_WRITE-worker-5 successfully completed
+20:09:45,105  INFO [main] - Worker BULK_WRITE-worker-6 successfully completed
+20:09:45,105  INFO [main] - Worker BULK_WRITE-worker-7 successfully completed
+20:09:45,105  INFO [main] - Worker BULK_WRITE-worker-8 successfully completed
+20:09:45,105  INFO [main] - Worker BULK_WRITE-worker-9 successfully completed
+20:09:45,105  INFO [main] - Worker BULK_WRITE-worker-10 successfully completed
+20:09:45,105  INFO [main] - Worker BULK_WRITE-worker-11 successfully completed
+20:09:45,105  INFO [main] - Worker BULK_WRITE-worker-12 successfully completed
+20:09:45,105  INFO [main] - Worker BULK_WRITE-worker-13 successfully completed
+20:09:45,254  INFO [main] - Worker BULK_WRITE-worker-14 successfully completed
+20:09:45,254  INFO [main] - Worker BULK_WRITE-worker-15 successfully completed
+20:09:45,254  INFO [main] - Worker BULK_WRITE-worker-16 successfully completed
+20:09:45,258  INFO [main] - Worker BULK_WRITE-worker-17 successfully completed
+20:09:45,258  INFO [main] - Worker BULK_WRITE-worker-18 successfully completed
+20:09:45,258  INFO [main] - Worker BULK_WRITE-worker-19 successfully completed
+20:09:45,258  INFO [main] - BULK_WRITE test execution successfully completed.
+20:09:45,258  INFO [main] - 
 -------------------------------------------------
 BULK_WRITE test statistics
-Messages: 470800
-Speed: 1583 msg/sec
+BULK_WRITE messages: 2021500
+BULK_WRITE errors: 0, 0.00%
+BULK_WRITE speed: 6748 msg/sec
 -------------------------------------------------
-19:17:36,018  INFO [main] - Cassandra load tests execution completed
+20:09:45,477  INFO [main] - Running READ test
+20:09:45,477  INFO [main] - Setting up load tests driver
+20:09:48,626  INFO [main] - Load tests driver setup successfully completed
+20:09:48,626  INFO [main] - Starting workers
+20:09:48,631  INFO [main] - Workers started
+20:09:48,631  INFO [main] - Waiting for workers to complete
+20:17:57,128  INFO [main] - Worker READ-worker-0 successfully completed
+20:17:57,128  INFO [main] - Worker READ-worker-1 successfully completed
+20:17:57,128  INFO [main] - Worker READ-worker-2 successfully completed
+20:17:57,128  INFO [main] - Worker READ-worker-3 successfully completed
+20:17:57,145  INFO [main] - Worker READ-worker-4 successfully completed
+20:17:57,145  INFO [main] - Worker READ-worker-5 successfully completed
+20:17:57,145  INFO [main] - Worker READ-worker-6 successfully completed
+20:17:57,145  INFO [main] - Worker READ-worker-7 successfully completed
+20:17:57,145  INFO [main] - Worker READ-worker-8 successfully completed
+20:17:57,145  INFO [main] - Worker READ-worker-9 successfully completed
+20:17:57,145  INFO [main] - Worker READ-worker-10 successfully completed
+20:17:57,145  INFO [main] - Worker READ-worker-11 successfully completed
+20:17:57,145  INFO [main] - Worker READ-worker-12 successfully completed
+20:17:57,145  INFO [main] - Worker READ-worker-13 successfully completed
+20:17:57,145  INFO [main] - Worker READ-worker-14 successfully completed
+20:17:57,145  INFO [main] - Worker READ-worker-15 successfully completed
+20:17:57,145  INFO [main] - Worker READ-worker-16 successfully completed
+20:17:57,145  INFO [main] - Worker READ-worker-17 successfully completed
+20:17:57,145  INFO [main] - Worker READ-worker-18 successfully completed
+20:17:57,145  INFO [main] - Worker READ-worker-19 successfully completed
+20:17:57,145  INFO [main] - READ test execution successfully completed.
+20:17:57,145  INFO [main] - 
+-------------------------------------------------
+READ test statistics
+READ messages: 1974957
+READ errors: 0, 0.00%
+READ speed: 6404 msg/sec
+-------------------------------------------------
+20:17:57,207  INFO [main] - Running BULK_READ test
+20:17:57,207  INFO [main] - Setting up load tests driver
+20:17:59,495  INFO [main] - Load tests driver setup successfully completed
+20:17:59,495  INFO [main] - Starting workers
+20:17:59,515  INFO [main] - Workers started
+20:17:59,515  INFO [main] - Waiting for workers to complete
+20:25:59,568  INFO [main] - Worker BULK_READ-worker-0 successfully completed
+20:25:59,568  INFO [main] - Worker BULK_READ-worker-1 successfully completed
+20:25:59,568  INFO [main] - Worker BULK_READ-worker-2 successfully completed
+20:25:59,585  INFO [main] - Worker BULK_READ-worker-3 successfully completed
+20:25:59,585  INFO [main] - Worker BULK_READ-worker-4 successfully completed
+20:25:59,585  INFO [main] - Worker BULK_READ-worker-5 successfully completed
+20:25:59,585  INFO [main] - Worker BULK_READ-worker-6 successfully completed
+20:25:59,585  INFO [main] - Worker BULK_READ-worker-7 successfully completed
+20:25:59,585  INFO [main] - Worker BULK_READ-worker-8 successfully completed
+20:25:59,585  INFO [main] - Worker BULK_READ-worker-9 successfully completed
+20:25:59,585  INFO [main] - Worker BULK_READ-worker-10 successfully completed
+20:25:59,585  INFO [main] - Worker BULK_READ-worker-11 successfully completed
+20:25:59,585  INFO [main] - Worker BULK_READ-worker-12 successfully completed
+20:25:59,585  INFO [main] - Worker BULK_READ-worker-13 successfully completed
+20:25:59,585  INFO [main] - Worker BULK_READ-worker-14 successfully completed
+20:25:59,586  INFO [main] - Worker BULK_READ-worker-15 successfully completed
+20:25:59,586  INFO [main] - Worker BULK_READ-worker-16 successfully completed
+20:25:59,586  INFO [main] - Worker BULK_READ-worker-17 successfully completed
+20:25:59,586  INFO [main] - Worker BULK_READ-worker-18 successfully completed
+20:25:59,586  INFO [main] - Worker BULK_READ-worker-19 successfully completed
+20:25:59,586  INFO [main] - BULK_READ test execution successfully completed.
+20:25:59,586  INFO [main] - 
+-------------------------------------------------
+BULK_READ test statistics
+BULK_READ messages: 3832300
+BULK_READ errors: 0, 0.00%
+BULK_READ speed: 12790 msg/sec
+-------------------------------------------------
+20:25:59,653  INFO [main] - Ignite load tests execution completed
 ```
 
 According to the provided log we can see that:
