@@ -22,9 +22,9 @@ After building Ignite distribution from the source code you will be able to find
 
 All the details of the Amazon infrastructure deployment are configured by scripts from `bootstrap/aws` directory of the tests package. 
 
-Now lets take a look at the `bootstrap` directory in more details.
+Now lets take a look at the `bootstrap` directory and framework configuration settings in more details.
 
-# Framework settings
+# Framework configuration
 All infrastructure deployment settings are specified in the shell scripts inside `bootstrap` directory of the tests package. The directory itself has such a structure:
 * **aws** - root directory for AWS bootstrap shell scripts.
   * **cassandra** - root directory for shell scripts to spin up Cassandra cluster.
@@ -49,3 +49,9 @@ All infrastructure deployment settings are specified in the shell scripts inside
   * **common.sh** - shell script defining common functions to reuse. **Don't modify this file**.
   * **env.sh** - shell scripts defining environment variables for the infrastructure. This is the main script to specify settings for AWS infrastructure which should be created (see next chapters).
   * **logs-collector.sh** - shell script for logs collector daemon, which is responsible for collecting logs from all EC2 instances and uploading them to S3. **Don't modify this file**.
+
+Lets now dive deeper in the configuration details and the whole idea of the framework step by step:
+
+1. At the high level you can just think about the framework as a set of bootstrap shell scripts (for `Ignite/Cassandra/Tests` clusters and `Ganglia` monitoring).
+2. To spin up a cluster (`Ignite/Cassandra/Tests` or `Ganglia`) you can just use [EC2 instance launch wizard](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/launching-instance.html) or [Spot instances launch wizard](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-requests.html) where you should specify appropriate number of instances for your cluster and bootstrap script in the `User Data` section. As another option you can just use AWS CLI where you can specify number of EC2 instances and bootstrap script as 'User Data' section. 
+
