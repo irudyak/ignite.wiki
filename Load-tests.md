@@ -278,4 +278,6 @@ According to the provided log we can see that:
 
 Thus to simulate the real load for your cluster you just need to run the same load test simultaneously from multiple client nodes. After that just summarize average speed of each test among all the nodes and it will be the average speed of the `READ/WRITE/BULK_READ/BULK_WRITE` operation which your current configuration could handle.
 
+If you plan to run load tests using [AWS infrastructure](https://aws.amazon.com/products/?nc2=h_ql_sf_ls), you can just use [AWS infrastructure deployment](#aws-test) scripts which automatically take care about all the routine (collect all the load tests statistic from each EC2 node and produce summary report).
+
 ><sup>It's recommended to execute **recreate-cassandra-artifacts.sh / recreate-cassandra-artifacts.bat** script, before running load tests. The script will clean up all the Cassandra keyspace/tables which exists from the previous load tests execution. Otherwise statistics could be not very accurate.
