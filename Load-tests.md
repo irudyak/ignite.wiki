@@ -278,4 +278,4 @@ According to the provided log we can see that:
 
 Thus to simulate the real load for your cluster you just need to run the same load test simultaneously from multiple client nodes. After that just summarize average speed of each test among all the nodes and it will be the average speed of the `READ/WRITE/BULK_READ/BULK_WRITE` operation which your current configuration could handle.
 
-><sup>**It's recommended to execute **recreate-cassandra-artifacts.sh / recreate-cassandra-artifacts.bat** script, before running load tests, to clean up all the Cassandra keyspace/tables which exists from previous load tests execution. Otherwise statistics could be not very accurate.**
+><sup>It's recommended to execute **recreate-cassandra-artifacts.sh / recreate-cassandra-artifacts.bat** script, before running load tests, to clean up all the Cassandra keyspace/tables which exists from previous load tests execution. Otherwise statistics could be not very accurate.**
