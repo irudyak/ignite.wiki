@@ -26,6 +26,7 @@ Lets now dive deeper in the configuration details and the whole idea of the fram
 	    * All `Cassandra` nodes up and running
 	    * All `Ignite` nodes up and running
 	    * All `Tests` nodes up and running and ready to launch tests
+  * Collects load tests statistic from all EC2 nodes of `Tests` cluster, produces summary report and upload it to S3
 
 # Prerequisites
 As far as framework using Amazon infrastructure it requires some prerequisites to be setup in the Amazon account where you are going to deploy all the staff. Here is the list of prerequisites:
