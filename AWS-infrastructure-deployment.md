@@ -20,6 +20,8 @@ Framework itself is represented as a set of bootstrap shell scripts, which can b
 
 After building Ignite distribution from the source code you will be able to find `target/tests-package` directory and `target/ignite-cassandra-tests-<version>.zip` zip archive of this directory (**tests package**) inside Cassandra module directory. The structure of the test package is explained in [Load tests](https://github.com/irudyak/ignite/wiki/Load-tests#building-load-tests) document. 
 
-All the details of the Amazon infrastructure deployment are configured by scripts from `bootstrap/aws` directory from tests package. 
+All the details of the Amazon infrastructure deployment are configured by scripts from `bootstrap/aws` directory of tests package. 
 
-Now lets take a look at the `bootstrap` configuration details.
+Now lets take a look at the `bootstrap` directory in more details.
+
+# Framework settings
