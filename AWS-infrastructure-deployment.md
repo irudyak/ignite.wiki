@@ -33,4 +33,4 @@ All infrastructure deployment settings are specified in the shell scripts inside
   * **tests** - root directory for shell scripts to spin up Tests cluster.
   * **common.sh** - shell script defining common functions to reuse. **Don't modify this**.
   * **env.sh** - shell scripts defining environment variables for the infrastructure. This is the main script to specify settings for AWS infrastructure which should be created (see next chapters).
-
+  * **logs-collector.sh** - shell script for logs collector daemon, which is responsible for collecting logs from all EC2 instances and uploading them to S3. **Don't modify this**.
