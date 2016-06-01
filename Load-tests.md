@@ -8,7 +8,7 @@ Such kind of measurements could be useful for better understanding of system sca
 # Building load tests
 Cassandra module load tests are provided as a part of tests source code of the module. Thus first of all you should [build Ignite distribution](https://apacheignite.readme.io/docs/getting-started#section-building-from-source) from the source code. 
 
-After building Ignite distribution from the source code you will be able to find `target/tests-package` directory and `target/ignite-cassandra-tests-<version>.zip` zip archive of this directory (**tests package**) inside Cassandra module directory. This directory contains ready to use load tests application for Ignite Cassandra module and has such structure:
+After building Ignite distribution from the source code you will be able to find `target/tests-package` directory and `target/ignite-cassandra-tests-<version>.zip` zip archive of this directory (**tests package**) inside Cassandra module directory. **Tests package** contains ready to use load tests application for Ignite Cassandra module and has such structure:
 
 * **bootstrap** - directory containing bootstrap scripts for [AWS infrastructure deployment](https://github.com/irudyak/ignite/wiki/AWS-infrastructure-deployment) framework
 
