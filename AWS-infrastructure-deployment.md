@@ -117,5 +117,11 @@ Lets now look at how to configure framework to deploy your custom infrastructure
 
 That's all the steps you need to do to prepare framework for deployment of your custom infrastructure in Amazon and launching load tests.
 
-# Amazon infrastructure deployment
+# Infrastructure deployment
 As far as you already prepared everything, lets deploy all the clusters in Amazon and launch load tests.
+
+For each of the cluster (Cassandra, Ignite, Tests) you should do such steps:
+
+1. Use EC2 web console to create appropriate number of EC2 instances. You can also create a spot request asking for appropriate number of EC2 instances, which makes sense cause spot instances can dramatically decrease the cost of your infrastructure (in the next steps of the guide we will spot requests).
+2. In the first step of the wizard select any EC2 image which has [yum](https://access.redhat.com/solutions/9934) as its package manager. For example: `Amazon Linux AMI`, `Red Hat`, `CentOs`
+
