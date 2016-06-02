@@ -242,3 +242,8 @@ The daemon, just checks every 30 seconds if `timestamp` of the `logs trigger` fi
 # Triggering tests execution
 While load tests execution will be triggered automatically once infrastructure deployment process completed, sometimes you would like to changes tests settings and re-trigger load tests execution with new settings on the same infrastructure.
 
+To manually trigger load tests execution you first of all should prepare file with tests settings. It has absolutely the same structure as `tests.properties` file specified in [Load tests settings](https://github.com/irudyak/ignite/wiki/Load-tests#load-tests-settings), but should have one more property `TESTS_TYPE`, which specifies tests type (for more info about tests type visit the [link](https://github.com/irudyak/ignite/wiki/Load-tests#building-load-tests)) and can have such values:
+* **ignite** - indicates that Ignite load tests should be executed
+* **cassandra** - indicates that Cassandra load tests should be executed
+
+After you prepared tests settings file just upload into S3, to the location specified by `S3_TESTS_TRIGGER` property from `env.sh`. After that load tests will be automatically executed on all EC2 instances of `Tests` cluster.
