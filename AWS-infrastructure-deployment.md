@@ -163,9 +163,16 @@ There are also additional set of system S3 folders for `Tests` EC2 instances. Th
   * **S3_TESTS_WAITING** - folder for all instances which now in **WAITING** state. Instance is in this state when it's ready for load tests execution and just waiting for all other `Tests` instances switching to **WAITING** state and all nodes from `Ignite` and `Cassandra` clusters to be up and running (cause it doesn't make sense to launch load tests once you don't have clusters having full capacity of nodes). 
   * **S3_TESTS_RUNNING** - folder for all instances which now in **RUNNING** state. Instance is in this state when it's running load tests at the moment. Once it completes with load tests execution it will switch again to **IDLE** state.
   
-><sup>It's important to mention that, once infrastructure deployment process was successfully completed it will be automatically triggered load tests execution. Automatic load tests execution will be triggered only once. If you want to change load tests setting and trigger their execution on the same infrastructure once again you should do it manually (see [Triggering load tests execution](#triggering load tests execution) chapter).
+><sup>It's important to mention that, once infrastructure deployment process was successfully completed it will be automatically triggered load tests execution. Automatic load tests execution will be triggered only once. If you want to change load tests setting and trigger their execution on the same infrastructure once again you should do it manually (see [Triggering load tests](#triggering load tests execution) chapter).
 
+><sup>Once all `Tests` EC2 instances completed with load tests execution, it will be automatically created summary report on S3. Its location is specified by `S3_TESTS_SUMMARY` property from `env.sh`. See [Tests summary report](#tests-summary-report) chapter for more details about the report. It also will be automatically triggered logs collection process and logs from all EC2 nodes will be collected into S3 folder specified by `S3_LOGS_ROOT` property from `env.sh`. See [Logs collection](#logs-collection) chapter for more details about how to manually trigger logs collection.
 
-><sup>Once all `Tests` EC2 instances completed with load tests execution, it will be created summary report on S3. Its location is specified by `S3_TESTS_SUMMARY` property from `env.sh`. See [Tests summary report](#tests-summary-report) chapter for more details about the report.
+In case when you also deployed `Ganglia` master EC2 instance, you can also use Ganglia to monitor your clusters. Just use this url to access Ganglia web UI: `http://<master-host-name>/ganglia`. There will be three different clusters configured corresponding to `Ignite`, `Cassandra` and `Tests`.
 
-If in addition to `Ignite`, `Cassandra` and `Tests` clusters you also created `Ganglia` master EC2 instance, you can also use Ganglia to monitor your clusters. Just use this url to access Ganglia web UI: `http://<master-host-name>/ganglia`.
+# Tests summary report
+Each time all `Tests` EC2 instances completed with load tests execution, it will be automatically created summary report on S3. Its location is specified by `S3_TESTS_SUMMARY` property from `env.sh`. The report represent a zip archive having such structure:
+* **failed** - folder with logs for `Tests` instances failed to execute load tests
+* **succeed** - folder with logs for `Tests` instances succeed to execute load tests
+* **failed-nodes** - file with hostnames of instances failed to execute load tests
+* **succeed-nodes** - file with hostnames of instances succeed to execute load tests
+* **report.txt** - report itself
