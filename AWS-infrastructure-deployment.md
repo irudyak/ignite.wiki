@@ -34,8 +34,8 @@ As far as framework using Amazon infrastructure it requires some prerequisites t
 1. [AWS account](http://docs.aws.amazon.com/lambda/latest/dg/setup.html) from which you are going to deploy all the `Cassandra/Ignite/Tests` clusters infrastructure should have permissions to create [EC2](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Instances.html) instances.
 2. The framework uses [S3](https://aws.amazon.com/s3/) to coordinate activities between `Tests` nodes and store some metadata about the system. Thus you should have some folder on S3 which is dedicated as a root folder to store all this staff.
 3. There should be [IAM Role](http://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html) which grants full access (READ/WRITE/DELETE) to the folder specified above.
-4. The AWS account you are using, should have [IAM permissions](http://docs.aws.amazon.com/IAM/latest/UserGuide/access_permissions.html) to list IAM roles and assign the role specified above to EC2 instances.
-5. The AWS account you are using, should have [IAM permissions](http://docs.aws.amazon.com/IAM/latest/UserGuide/access_permissions.html) to tag EC2 instances. This requirement is optional and is only needed if you want to [tag](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_Tags.html) your EC2 instances. It actually makes sense when you are working with rather big EC2 environments to being able to distinguish different EC2 instances.
+4. The IAM Role specified above, should have [permissions](http://docs.aws.amazon.com/IAM/latest/UserGuide/access_permissions.html) to list IAM roles and assign the role specified above to EC2 instances.
+5. The IAM Role specified above, should have [permissions](http://docs.aws.amazon.com/IAM/latest/UserGuide/access_permissions.html) to tag EC2 instances. This requirement is optional and is only needed if you want to [tag](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_Tags.html) your EC2 instances. It actually makes sense when you are working with rather big EC2 environments to being able to distinguish different EC2 instances.
 6. The AWS account you are using, should have access to select from existing or create new [security group](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-network-security.html)
 
 # Building framework
@@ -107,9 +107,9 @@ Lets now look at how to configure framework to deploy your custom infrastructure
   | <sup>**S3_DOWNLOADS**      | <sup>S3 folder from the step 3|
   | <sup>**S3_SYSTEM**      | <sup>S3 folder from the step 4|
   | <sup>**TESTS_PACKAGE_DONLOAD_URL**      | <sup>S3 url from step 5 pointing to the location of tests package|
-8. Inside **Tests package** update `settings/tests.properties` load tests configuration file, to reflect your custom use-case. Visit this [link](https://github.com/irudyak/ignite/wiki/Load-tests#load-tests-settings) to read more about load tests configuration details. 
-9. Upload **Ignite package** and **Tests package** inside S3 folder from step 3.
-10. Save specified below shell scripts from updated **Tests package** on your local drive (you'll use them in the next steps to specify [User Data](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-metadata.html) section for your EC2 instances): 
+7. Inside **Tests package** update `settings/tests.properties` load tests configuration file, to reflect your custom use-case. Visit this [link](https://github.com/irudyak/ignite/wiki/Load-tests#load-tests-settings) to read more about load tests configuration details. 
+8. Upload **Ignite package** and **Tests package** inside S3 folder from step 3.
+9. Save specified below shell scripts from updated **Tests package** on your local drive (you'll use them in the next steps to specify [User Data](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-metadata.html) section for your EC2 instances): 
   * **bootstrap/aws/cassandra/cassandra-bootstrap.sh**
   * **bootstrap/aws/ganglia/master-bootstrap.sh**
   * **bootstrap/aws/ignite/ignite-bootstrap.sh**
@@ -117,11 +117,21 @@ Lets now look at how to configure framework to deploy your custom infrastructure
 
 That's all the steps you need to do to prepare framework for deployment of your custom infrastructure in Amazon and launching load tests.
 
-# Infrastructure deployment
+# Deployment
 As far as you already prepared everything, lets deploy all the clusters in Amazon and launch load tests.
 
 For each of the cluster (Cassandra, Ignite, Tests) you should do such steps:
 
 1. Use EC2 web console to create appropriate number of EC2 instances. You can also create a spot request asking for appropriate number of EC2 instances, which makes sense cause spot instances can dramatically decrease the cost of your infrastructure (in the next steps of the guide we will spot requests).
-2. In the first step of the wizard select any EC2 image which has [yum](https://access.redhat.com/solutions/9934) as its package manager. For example: `Amazon Linux AMI`, `Red Hat`, `CentOs`
+2. On the first step of the wizard select any EC2 image which has [yum](https://access.redhat.com/solutions/9934) as its package manager. For example: `Amazon Linux AMI`, `Red Hat`, `CentOs`
+3. On the next step select instance type.
+4. On the next step specify instance details and **make sure that**:
+  * You specified correct number of EC2 instances. According to the cluster type it should be one of the values `CASSANDRA_NODES_COUNT`, `IGNITE_NODES_COUNT`, `TEST_NODES_COUNT` you specified in `bootstrap/aws/env.sh` file of step 6 during [framework configuration](https://github.com/irudyak/ignite/wiki/AWS-infrastructure-deployment#configuration-details).
+  * You specified correct `IAM Role` according to the step 3 from [Prerequisites](https://github.com/irudyak/ignite/wiki/AWS-infrastructure-deployment#prerequisites) section.
+  * You specified one of the bootstrap scripts from step 9 of the [Configuration details](https://github.com/irudyak/ignite/wiki/AWS-infrastructure-deployment#configuration-details) section, which corresponds to the cluster type (Ignite, Cassandra, Tests) you are going to create.
+5. On the next step specify storage for your EC2 instances.
+6. On the next step specify tags for your instances (or spot requests).
+7. On the next step specify security group for your instances and launch them.
+
+If you want to have Ganglia monitoring for your clusters the procedure to setup Ganglia master (server which has Web UI and other servers report their metrics) is pretty much the same as described above. The only difference is that in step 4 (above) you should specify only one EC2 instance - cause there are no reasons to have multiple masters.
 
