@@ -170,9 +170,65 @@ There are also additional set of system S3 folders for `Tests` EC2 instances. Th
 In case when you also deployed `Ganglia` master EC2 instance, you can also use Ganglia to monitor your clusters. Just use this url to access Ganglia web UI: `http://<master-host-name>/ganglia`. There will be three different clusters configured corresponding to `Ignite`, `Cassandra` and `Tests`.
 
 # Tests summary report
-Each time all `Tests` EC2 instances completed with load tests execution, it will be automatically created summary report on S3. Its location is specified by `S3_TESTS_SUMMARY` property from `env.sh`. The report represent a zip archive having such structure:
+Each time all `Tests` EC2 instances completed with load tests execution, it will be automatically created summary report on S3. Its location is specified by `S3_TESTS_SUMMARY` property from `env.sh`. The report represent zip archive having such structure:
 * **failed** - folder with logs for `Tests` instances failed to execute load tests
 * **succeed** - folder with logs for `Tests` instances succeed to execute load tests
 * **failed-nodes** - file with hostnames of instances failed to execute load tests
 * **succeed-nodes** - file with hostnames of instances succeed to execute load tests
 * **report.txt** - report itself
+
+Here is an example of such report:
+```log
+Test type         : ignite
+Test nodes count  : 20
+Test nodes succeed: 20
+Test nodes failed : 0
+----------------------------------------------------------------------------------------------
+Succeed test nodes |
+-------------------
+ip-10-2-66-154.us-west-2.compute.internal
+ip-10-2-67-148.us-west-2.compute.internal
+ip-10-2-67-187.us-west-2.compute.internal
+ip-10-2-69-189.us-west-2.compute.internal
+ip-10-2-70-152.us-west-2.compute.internal
+ip-10-2-71-34.us-west-2.compute.internal
+ip-10-2-72-54.us-west-2.compute.internal
+ip-10-2-76-164.us-west-2.compute.internal
+ip-10-2-78-129.us-west-2.compute.internal
+ip-10-2-78-140.us-west-2.compute.internal
+ip-10-2-80-141.us-west-2.compute.internal
+ip-10-2-80-165.us-west-2.compute.internal
+ip-10-2-80-89.us-west-2.compute.internal
+ip-10-2-81-240.us-west-2.compute.internal
+ip-10-2-87-183.us-west-2.compute.internal
+ip-10-2-90-138.us-west-2.compute.internal
+ip-10-2-90-88.us-west-2.compute.internal
+ip-10-2-91-124.us-west-2.compute.internal
+ip-10-2-94-60.us-west-2.compute.internal
+ip-10-2-95-151.us-west-2.compute.internal
+----------------------------------------------------------------------------------------------
+WRITE test metrics |
+-------------------
+Messages: 24091321
+Speed   : 80173 msg/sec
+Errors  : 0
+----------------------------------------------------------------------------------------------
+BULK_WRITE test metrics |
+------------------------
+Messages: 28765200
+Speed   : 95946 msg/sec
+Errors  : 0
+----------------------------------------------------------------------------------------------
+READ test metrics |
+------------------
+Messages: 39980897
+Speed   : 133222 msg/sec
+Errors  : 0
+----------------------------------------------------------------------------------------------
+BULK_READ test metrics |
+-----------------------
+Messages: 55773300
+Speed   : 186171 msg/sec
+Errors  : 0
+----------------------------------------------------------------------------------------------
+```
