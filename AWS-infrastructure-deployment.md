@@ -163,9 +163,9 @@ There are also additional set of system S3 folders for `Tests` EC2 instances. Th
   * **S3_TESTS_WAITING** - folder for all instances which now in **WAITING** state. Instance is in this state when it's ready for load tests execution and just waiting for all other `Tests` instances switching to **WAITING** state and all nodes from `Ignite` and `Cassandra` clusters to be up and running (cause it doesn't make sense to launch load tests once you don't have clusters having full capacity of nodes). 
   * **S3_TESTS_RUNNING** - folder for all instances which now in **RUNNING** state. Instance is in this state when it's running load tests at the moment. Once it completes with load tests execution it will switch again to **IDLE** state.
   
-><sup>It's important to mention that, once infrastructure deployment process was successfully completed it will be automatically triggered load tests execution. Automatic load tests execution will be triggered only once. If you want to change load tests setting and trigger their execution on the same infrastructure once again you should do it manually (see [Triggering load tests](#triggering load tests execution) chapter).
+><sup>It's important to mention that, once infrastructure deployment process was successfully completed it will be automatically triggered load tests execution. Automatic load tests execution will be triggered only once. If you want to change load tests setting and trigger their execution on the same infrastructure once again you should do it manually (see [Triggering tests execution](#triggering-tests-execution) chapter).
 
-><sup>Once all `Tests` EC2 instances completed with load tests execution, it will be automatically created summary report on S3. Its location is specified by `S3_TESTS_SUMMARY` property from `env.sh`. See [Tests summary report](https://github.com/irudyak/ignite/wiki/AWS-infrastructure-deployment#tests-summary-report) chapter for more details about the report. It also will be automatically triggered logs collection process and logs from all EC2 nodes will be collected into S3 folder specified by `S3_LOGS_ROOT` property from `env.sh`. See [Triggering logs collection](#triggering-logs-collection) chapter for more details about how to manually trigger logs collection.
+><sup>Once all `Tests` EC2 instances completed with load tests execution, it will be automatically created summary report on S3. Its location is specified by `S3_TESTS_SUMMARY` property from `env.sh`. See [Tests summary report](https://github.com/irudyak/ignite/wiki/AWS-infrastructure-deployment#tests-summary-report) chapter for more details about the report. It also will be automatically triggered logs collection process and logs from all EC2 nodes will be collected into S3 folder specified by `S3_LOGS_ROOT` property from `env.sh`. See [Triggering logs collection](https://github.com/irudyak/ignite/wiki/AWS-infrastructure-deployment#triggering-logs-collection) chapter for more details about how to manually trigger logs collection.
 
 In case when you also deployed `Ganglia` master EC2 instance, you can also use Ganglia to monitor your clusters. Just use this url to access Ganglia web UI: `http://<master-host-name>/ganglia`. There will be three different clusters configured corresponding to `Ignite`, `Cassandra` and `Tests`.
 
@@ -235,6 +235,10 @@ Errors  : 0
 # Triggering logs collection
 While monitoring S3 system folders provides you some high level view of the system state, sometimes you want to know what is going on with your EC2 instances at the moment. For such a purpose you can just manually triggering logs collection and logs from all EC2 instances will be uploaded into S3 folder specified by `S3_LOGS_ROOT` property from `env.sh`.
 
-To trigger logs collection, just recreate file on S3 specified by `S3_LOGS_TRIGGER` property from `env.sh`. It doesn't matter what's inside this file, it just serve as a trigger for logs collection daemon running on each EC@ instance. 
+To trigger logs collection, just recreate file on S3 specified by `S3_LOGS_TRIGGER` property from `env.sh`. It doesn't matter what's inside this file, it just serve as a trigger for logs collection daemon running on each EC2 instance. 
 
 The daemon, just checks every 30 seconds if `timestamp` of the `logs trigger` file has changed and starts collecting and uploading logs on S3 to the folder specified by the `S3_<NODE-TYPE>_LOGS` property from `env.sh`.
+
+# Triggering tests execution
+While load tests execution will be triggered automatically once infrastructure deployment process completed, sometimes you would like to changes tests settings and re-trigger load tests execution with new settings on the same infrastructure.
+
