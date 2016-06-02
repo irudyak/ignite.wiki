@@ -115,4 +115,7 @@ Lets now look at how to configure framework to deploy your custom infrastructure
   * **bootstrap/aws/ignite/ignite-bootstrap.sh**
   * **bootstrap/aws/tests/tests-bootstrap.sh**
 
-That's all the steps you need to do to prepare framework to deploy your custom infrastructure in Amazon and launch load tests.
+That's all the steps you need to do to prepare framework for deployment of your custom infrastructure in Amazon and launching load tests.
+
+# Amazon infrastructure deployment
+As far as you already prepared everything, lets deploy all the clusters in Amazon and launch load tests.
