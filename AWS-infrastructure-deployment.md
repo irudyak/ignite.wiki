@@ -150,8 +150,8 @@ Once you have correct number of EC2 instances of each type up and running you ca
 There are some set of properties from `env.sh` file, specifying **bootstrap** system folders, which EC2 instances should use to report the state of their bootstrap process. The idea of these folders is rather simple - once instance bootstrap completed/failed it creates a subfolder inside **success**/**failure** folder with the same name as instance `hostname` and uploads there all the logs. Having a subfolder with instance `hostname` inside **success** or **failed** folder, serve like an indicator that particular instance succeed or failed to bootstrap (you can also find failure reason from logs).
 
 For `Ignite`, `Cassandra` and `Ganglia` EC2 instances, there are such set of system properties related to bootstrap:
-  * **S3_<NODE-TYPE>_BOOTSTRAP_SUCCESS** - folder for successfully bootstrapped EC2 instances 
-  * **S3_<NODE-TYPE>_BOOTSTRAP_FAILURE** - folder for failed to bootstrap EC2 instances
+  * **S3_[NODE-TYPE]_BOOTSTRAP_SUCCESS** - folder for successfully bootstrapped EC2 instances 
+  * **S3_[NODE-TYPE]_BOOTSTRAP_FAILURE** - folder for failed to bootstrap EC2 instances
   
 For `Tests` EC2 instances, there are such set of system properties related to bootstrap:
   * **S3_TESTS_SUCCESS** - folder for successfully bootstrapped EC2 instances 
