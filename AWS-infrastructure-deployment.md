@@ -165,6 +165,7 @@ There are also additional set of system S3 folders for `Tests` EC2 instances. Th
   
 ><sup>It's important to mention that, once infrastructure deployment process was successfully completed it will be automatically triggered load tests execution. Automatic load tests execution will be triggered only once. If you want to change load tests setting and trigger their execution on the same infrastructure once again you should do it manually (see [Triggering load tests execution](#triggering load tests execution) chapter).
 
+
 ><sup>Once all `Tests` EC2 instances completed with load tests execution, it will be created summary report on S3. Its location is specified by `S3_TESTS_SUMMARY` property from `env.sh`. See [Tests summary report](#tests-summary-report) chapter for more details about the report.
 
 If in addition to `Ignite`, `Cassandra` and `Tests` clusters you also created `Ganglia` master EC2 instance, you can also use Ganglia to monitor your clusters. Just use this url to access Ganglia web UI: `http://<master-host-name>/ganglia`.
